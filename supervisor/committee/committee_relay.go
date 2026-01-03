@@ -163,62 +163,153 @@ func (rthm *RelayCommitteeModule) txSending(txlist []*core.Transaction) {
 }
 
 
-// read transactions, the Number of the transactions is - batchDataNum
-// read transactions, the Number of the transactions is - batchDataNum
-// read transactions, the Number of the transactions is - batchDataNum
+// read transactions repeatedly across multiple epochs for AERO mode
 func (rthm *RelayCommitteeModule) MsgSendingControl() {
-	log.Printf("[AERO] Starting transaction processing from %s", rthm.csvPath)
-	
-	txfile, err := os.Open(rthm.csvPath)
-	if err != nil {
-		log.Panic(err)
-	}
-	defer txfile.Close()
+    log.Printf("[AERO] Starting transaction processing from %s", rthm.csvPath)
+    
+    numEpochs := 1
+    if params.AEROModeEnabled == 1 {
+        numEpochs = params.AEROModeEpochs
+        log.Printf("[AERO] AERO mode enabled: will repeat transactions across %d epochs", numEpochs)
+    }
 
-	reader := csv.NewReader(txfile)
-	txlist := make([]*core.Transaction, 0) // save the txs in this epoch (round)
+    // Load all transactions once from CSV
+    allTxs, err := rthm.loadTransactionsFromCSV()
+    if err != nil {
+        log.Printf("[AERO] Error loading transactions: %v", err)
+        return
+    }
+    log.Printf("[AERO] Loaded %d transactions from CSV", len(allTxs))
 
-	for {
-		data, err := reader.Read()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			log.Panic(err)
-		}
+    // Inject transactions repeatedly across epochs
+    for epoch := 0; epoch < numEpochs; epoch++ {
+        log.Printf("[AERO] Epoch %d/%d: Injecting %d transactions", epoch+1, numEpochs, len(allTxs))
+        rthm.injectTransactionsForEpoch(allTxs, epoch)
+        
+        if epoch < numEpochs-1 {
+            // Wait a bit between epochs to allow blocks to be processed
+            time.Sleep(2 * time.Second)
+        }
+    }
 
-		if tx, ok := data2tx(data, uint64(rthm.nowDataNum)); ok {
-			txlist = append(txlist, tx)
-			rthm.nowDataNum++
-		}
-
-		// Re-shard condition, enough edges
-		if len(txlist) == int(rthm.batchDataNum) || rthm.nowDataNum == rthm.dataTotalNum {
-			rthm.txSending(txlist)
-			txlist = make([]*core.Transaction, 0)
-			rthm.Ss.StopGap_Reset()
-		}
-
-		// ✅ Termination condition
-		if rthm.nowDataNum >= rthm.dataTotalNum {
-			log.Printf("[AERO] Completed processing %d transactions", rthm.nowDataNum)
-			
-			// Signal completion to agent
-			if rthm.AeroClient != nil {
-				if err := rthm.AeroClient.EnsureConn(); err == nil {
-					doneMsg := []byte(`{"type":"done"}` + "\n")
-					if _, err := rthm.AeroClient.GetConn().Write(doneMsg); err != nil {
-						log.Printf("[AERO] Error sending done message: %v", err)
-					} else {
-						log.Println("[AERO] Successfully sent 'done' message to agent")
-					}
-				}
-			}
-			break
-		}
-	}
+    log.Printf("[AERO] Completed all %d epochs", numEpochs)
+    
+    // Signal completion to agent
+    if rthm.AeroClient != nil {
+        if err := rthm.AeroClient.EnsureConn(); err == nil {
+            doneMsg := []byte(`{"type":"done"}` + "\n")
+            if _, err := rthm.AeroClient.GetConn().Write(doneMsg); err != nil {
+                log.Printf("[AERO] Error sending done message: %v", err)
+            } else {
+                log.Println("[AERO] Successfully sent 'done' message to agent")
+            }
+        }
+    }
 }
 
+// loadTransactionsFromCSV reads all transactions from the CSV file
+func (rthm *RelayCommitteeModule) loadTransactionsFromCSV() ([]*core.Transaction, error) {
+    txfile, err := os.Open(rthm.csvPath)
+    if err != nil {
+        return nil, err
+    }
+    defer txfile.Close()
+
+    reader := csv.NewReader(txfile)
+    allTxs := make([]*core.Transaction, 0)
+    txCount := 0
+
+    for {
+        data, err := reader.Read()
+        if err == io.EOF {
+            break
+        }
+        if err != nil {
+            return nil, err
+        }
+
+        if tx, ok := data2tx(data, uint64(txCount)); ok {
+            allTxs = append(allTxs, tx)
+            txCount++
+        }
+
+        // Limit to configured total data size
+        if txCount >= rthm.dataTotalNum {
+            break
+        }
+    }
+
+    return allTxs, nil
+}
+
+// injectTransactionsForEpoch sends a batch of transactions to shards
+func (rthm *RelayCommitteeModule) injectTransactionsForEpoch(txlist []*core.Transaction, epochIndex int) {
+    sendToShard := make(map[uint64][]*core.Transaction)
+
+    for idx := 0; idx <= len(txlist); idx++ {
+        if idx > 0 && (idx%params.InjectSpeed == 0 || idx == len(txlist)) {
+            // send to shard
+            for sid := uint64(0); sid < uint64(params.ShardNum); sid++ {
+                it := message.InjectTxs{
+                    Txs:       sendToShard[sid],
+                    ToShardID: sid,
+                }
+                itByte, err := json.Marshal(it)
+                if err != nil {
+                    log.Panic(err)
+                }
+                sendMsg := message.MergeMessage(message.CInject, itByte)
+                go networks.TcpDial(sendMsg, rthm.IpNodeTable[sid][0])
+            }
+            sendToShard = make(map[uint64][]*core.Transaction)
+            time.Sleep(time.Second)
+        }
+        if idx == len(txlist) {
+            break
+        }
+
+        tx := txlist[idx]
+        var sendersid uint64
+
+        // --- Default shard assignment ---
+        sendersid = uint64(utils.Addr2Shard(tx.Sender))
+
+        // --- Extract Ethereum-style prefix (skip "0x") ---
+        senderStr := string(tx.Sender)
+        if len(senderStr) > 2 && senderStr[:2] == "0x" {
+            senderStr = senderStr[2:]
+        }
+        // use first 4 hex characters as prefix (e.g., "ab12")
+        senderPrefix := ""
+        if len(senderStr) >= 4 {
+            senderPrefix = senderStr[:4]
+        }
+
+        // --- AERO-aware sender redirection ---
+        if newShard, ok := params.PrefixShardMap[senderPrefix]; ok {
+            log.Printf("[AERO] Epoch %d: Redirected tx from prefix 0x%s to shard %d", epochIndex, senderPrefix, newShard)
+            sendersid = newShard
+        }
+
+        // Optional: recipient-based migration (if needed)
+        recipientStr := string(tx.Recipient)
+        if len(recipientStr) > 2 && recipientStr[:2] == "0x" {
+            recipientStr = recipientStr[2:]
+        }
+        recipientPrefix := ""
+        if len(recipientStr) >= 4 {
+            recipientPrefix = recipientStr[:4]
+        }
+        if newShard, ok := params.PrefixShardMap[recipientPrefix]; ok {
+            log.Printf("[AERO] Epoch %d: Redirected tx for recipient prefix 0x%s to shard %d", epochIndex, recipientPrefix, newShard)
+            sendersid = newShard
+        }
+
+        sendToShard[sendersid] = append(sendToShard[sendersid], tx)
+    }
+
+    rthm.Ss.StopGap_Reset()
+}
 
 
 // no operation here
