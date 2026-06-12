@@ -32,22 +32,80 @@ def smart_read_csv(path, names=None):
         buf = StringIO("".join(lines))
         return pd.read_csv(buf, header=None if names else "infer", names=names)
 
+def extract_latest_run(df):
+    """
+    Detect epoch resets and extract ONLY the latest continuous run.
+    Handles files with multiple appended runs by finding the longest
+    continuous sequence where epochs are monotonically increasing.
+    """
+    if df is None or df.empty:
+        return df
+    
+    # Skip header row if it exists
+    if df["epoch"].dtype == "object":
+        df["epoch"] = pd.to_numeric(df["epoch"], errors="coerce")
+    
+    df = df.dropna()
+    if df.empty:
+        return df
+    
+    epochs = df["epoch"].values
+    
+    # Find all continuous runs (where epoch is monotonically increasing)
+    runs = []
+    current_run_start = 0
+    
+    for i in range(1, len(epochs)):
+        # Check if there's a reset (epoch went backwards or stayed same)
+        if epochs[i] <= epochs[i-1]:
+            # End current run and start new one
+            runs.append((current_run_start, i))
+            current_run_start = i
+    
+    # Add the final run
+    runs.append((current_run_start, len(epochs)))
+    
+    # Extract the longest continuous run
+    if runs:
+        longest_run = max(runs, key=lambda x: x[1] - x[0])
+        start_idx, end_idx = longest_run
+        result = df.iloc[start_idx:end_idx].copy().reset_index(drop=True)
+        
+        if len(runs) > 1:
+            num_resets = len(runs) - 1
+            epoch_range = f"{result['epoch'].min():.0f}-{result['epoch'].max():.0f}"
+            print(f"✅ Found {num_resets} epoch resets. Using longest run: epochs {epoch_range} ({end_idx - start_idx} points)")
+        
+        return result
+    
+    return df
+
 def load_run(run_dir: str):
     """
     Expects files (any subset):
-      - metrics.csv               -> rows: epoch,u_t,v_t
+      - metrics.csv               -> rows: epoch,u_t,v_t[,tps_t]
       - tx_matrix_epoch.csv       -> rows: epoch,src,dst,count
       - final_metrics.csv         -> one or more lines with key,value(s)
       - supervisor.log            -> optional, if you'd like to parse TPS
     """
     data = {}
-    m = smart_read_csv(os.path.join(run_dir, "metrics.csv"), names=["epoch","u_t","v_t"])
+    m = smart_read_csv(os.path.join(run_dir, "metrics.csv"))
     if m is not None:
+        # Handle both 3-column and 4-column formats
+        if len(m.columns) == 3:
+            m.columns = ["epoch", "u_t", "v_t"]
+        elif len(m.columns) == 4:
+            m.columns = ["epoch", "u_t", "v_t", "tps_t"]
+        
         # ensure numeric
         m["epoch"] = pd.to_numeric(m["epoch"], errors="coerce")
         m["u_t"]   = pd.to_numeric(m["u_t"],   errors="coerce")
         m["v_t"]   = pd.to_numeric(m["v_t"],   errors="coerce")
+        if "tps_t" in m.columns:
+            m["tps_t"] = pd.to_numeric(m["tps_t"], errors="coerce")
         m = m.dropna()
+        # Extract only the latest continuous run (handles multiple appended runs)
+        m = extract_latest_run(m)
     data["metrics"] = m
 
     txm = smart_read_csv(os.path.join(run_dir, "tx_matrix_epoch.csv"),
@@ -56,6 +114,8 @@ def load_run(run_dir: str):
         for c in ("epoch","src","dst","count"):
             txm[c] = pd.to_numeric(txm[c], errors="coerce")
         txm = txm.dropna()
+        # Also extract latest run for tx_matrix
+        txm = extract_latest_run(txm)
     data["tx_matrix"] = txm
 
     fm_path = os.path.join(run_dir, "final_metrics.csv")
@@ -96,16 +156,32 @@ def ensure_dir(p):
 
 def plot_cstx_ratio(figdir, series_by_algo):
     # Figure 4 style: CSTX ratio over epochs
-    plt.figure()
+    plt.figure(figsize=(12, 6))
     for algo, df in series_by_algo.items():
-        if df is None or df.empty: continue
-        plt.plot(df["epoch"], df["u_t"], label=algo)
-    plt.xlabel("Epoch (Block index)")
-    plt.ylabel("CSTX Ratio $u_t$")
-    plt.legend()
+        if df is None or df.empty: 
+            continue
+        
+        # Remove zero or invalid values that create noise
+        df_clean = df[(df["u_t"] > 0) & (df["u_t"] < 1.5)].copy()
+        if df_clean.empty:
+            continue
+            
+        # Plot raw data with transparency
+        plt.plot(df_clean["epoch"], df_clean["u_t"], label=algo, alpha=0.6, linewidth=0.8)
+        
+        # Add smoothed trend line (EWMA)
+        if len(df_clean) > 20:
+            smoothed = ewma(df_clean["u_t"], span=30)
+            plt.plot(df_clean["epoch"], smoothed, label=f"{algo} (trend)", linewidth=2.5, alpha=0.9)
+    
+    plt.xlabel("Epoch (Block index)", fontsize=12)
+    plt.ylabel("CSTX Ratio $u_t$", fontsize=12)
+    plt.legend(fontsize=10)
+    plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig(os.path.join(figdir, "fig4_cstx_ratio.png"), dpi=300)
     plt.close()
+    print("✅ Saved fig4_cstx_ratio.png")
 
 def plot_variance_ewma(figdir, series_by_algo, span=20):
     # Figure 6(a): EWMA of variance
@@ -187,6 +263,47 @@ def plot_tps_bar(figdir, finals_by_algo):
     plt.savefig(os.path.join(figdir, "fig7_tps_bar.png"), dpi=300)
     plt.close()
 
+def plot_reward_function(figdir, series_by_algo):
+    """
+    Plot reward function: Rt = 0.4*tps_t - 0.4*u_t + 0.2*v_t
+    """
+    plt.figure(figsize=(12, 6))
+    alpha, beta, gamma = 0.4, 0.4, 0.2
+    
+    for algo, df in series_by_algo.items():
+        if df is None or df.empty: 
+            continue
+        
+        # Check if tps_t column exists
+        if "tps_t" not in df.columns:
+            print(f"⚠️  Skipping reward plot for {algo}: tps_t data not available")
+            continue
+        
+        # Calculate reward: Rt = 0.4*tps_t - 0.4*u_t + 0.2*v_t
+        df_clean = df.dropna(subset=["u_t", "v_t", "tps_t"])
+        if df_clean.empty:
+            continue
+        
+        df_clean = df_clean.copy()
+        df_clean["reward"] = (alpha * df_clean["tps_t"]) - (beta * df_clean["u_t"]) + (gamma * df_clean["v_t"])
+        
+        # Plot raw data
+        plt.plot(df_clean["epoch"], df_clean["reward"], label=algo, alpha=0.6, linewidth=0.8)
+        
+        # Add smoothed trend line (EWMA)
+        if len(df_clean) > 20:
+            smoothed = ewma(df_clean["reward"], span=20)
+            plt.plot(df_clean["epoch"], smoothed, label=f"{algo} (trend)", linewidth=2.5, alpha=0.9)
+    
+    plt.xlabel("Epoch (Block index)", fontsize=12)
+    plt.ylabel("Reward $R_t$ = 0.4·TPS - 0.4·u_t + 0.2·v_t", fontsize=12)
+    plt.legend(fontsize=10)
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(os.path.join(figdir, "fig_reward_function.png"), dpi=300)
+    plt.close()
+    print("✅ Saved fig_reward_function.png")
+
 # ---------- main ----------
 
 def main():
@@ -220,6 +337,7 @@ def main():
     plot_cstx_ratio(args.figures_dir, series_by_algo)           # Fig 4
     plot_variance_ewma(args.figures_dir, series_by_algo, args.span)  # Fig 6a
     plot_variance_box(args.figures_dir, series_by_algo)         # Fig 6b
+    plot_reward_function(args.figures_dir, series_by_algo)      # Reward function plot
     plot_tps_bar(args.figures_dir, finals_by_algo)              # Fig 7
 
     print(f"Saved figures to: {os.path.abspath(args.figures_dir)}")

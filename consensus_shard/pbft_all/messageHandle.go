@@ -15,6 +15,8 @@ import (
 func (p *PbftConsensusNode) Propose() {
 	// wait other nodes to start TCPlistening, sleep 5 sec.
 	time.Sleep(5 * time.Second)
+	p.lastCommitTime.Store(time.Now().UnixMilli())
+	p.pl.Plog.Printf("S%dN%d PBFT propose loop ready; timeout clock reset\n", p.ShardID, p.NodeID)
 
 	nextRoundBeginSignal := make(chan bool)
 
@@ -51,7 +53,7 @@ func (p *PbftConsensusNode) Propose() {
 				}
 
 				p.sequenceLock.Lock()
-				p.pl.Plog.Printf("S%dN%d get sequenceLock locked, now trying to propose...\n", p.ShardID, p.NodeID)
+				p.pl.Plog.Printf("S%dN%d get sequenceLock locked, now trying to propose at %d...\n", p.ShardID, p.NodeID, time.Now().UnixMilli())
 				// propose
 				// implement interface to generate propose
 				_, r := p.ihm.HandleinPropose()

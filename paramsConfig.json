@@ -1,27 +1,26 @@
 {
   "ConsensusMethod": 3,
-  
-  "PbftViewChangeTimeOut":20000,
-
+  "PbftViewChangeTimeOut": 60000,
   "ExpDataRootDir": "expTest",
-
-  "Block_Interval": 5000,
-
-  "BlockSize": 2000,
-  "BlocksizeInBytes": 200000,
+  "Block_Interval": 3000,
+  "BlockSize": 250,
+  "BlocksizeInBytes": 1500000,
   "UseBlocksizeInBytes": 0,
-
-  "InjectSpeed": 2000,
-  "TotalDataSize": 160000,
-  "TxBatchSize": 16000,
-
+  "InjectSpeed": 800,
+  "TotalDataSize": 300000,
+  "TxBatchSize": 12000,
   "BrokerNum": 10,
   "RelayWithMerkleProof": 0,
-  
-  "DatasetFile": "./selectedTxs_300K.csv",
+  "DatasetFile": "./2000000to2999999_BlockTransaction_part6.csv",
   "ReconfigTimeGap": 10,
-
   "Delay": -1,
   "JitterRange": -1,
-  "Bandwidth":10000000
+  "Bandwidth": 10000000,
+  "AEROModeEnabled": 1,
+  "AEROModeEpochs": 10,
+  "AEROBlocksPerShardEpoch": 5,
+  "AEROTopKPrefixes": 16,
+  "AEROMigrationCooldown": 10,
+  "AEROReversalCooldown": 24,
+  "AEROMaxPendingMigrations": 4
 }

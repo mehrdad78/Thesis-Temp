@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 )
 
 var (
@@ -42,6 +43,21 @@ var (
 	DatasetFile    = `./selectedTxs_300K.csv` // The raw BlockTransaction data path
 
 	ReconfigTimeGap = 50 // The time gap between epochs. This variable is only used in CLPA / CLPA_Broker now.
+
+	AEROModeEnabled         = 1  // Enable AERO mode (repeated epochs): 0 = disabled, 1 = enabled
+	AEROModeEpochs          = 10 // Number of epochs to repeat transactions in AERO mode (currently unused; reserved for future repeated-injection mode)
+	AEROBlocksPerShardEpoch = 10 // Number of committed leader blocks per shard in one AERO epoch
+	AEROTopKPrefixes        = 16 // Number of prefix candidates exposed to the RL agent
+	AERORunDir              = "" // Filled at runtime by the supervisor
+
+	// Migration safety parameters (overridable via paramsConfig.json)
+	AEROMigrationCooldown    = 16 // Normal cooldown between migrations of the same prefix (epochs)
+	AEROReversalCooldown     = 48 // Cooldown before a direct reversal migration is allowed (epochs)
+	AEROMaxPendingMigrations = 8  // Maximum migrations queued per batch boundary
+
+	// Run identity — filled from environment variables at startup
+	AERORewardMode = "" // AERO_REWARD_MODE env var; captured in run_config.json
+	AEROPPOSeed    = 0  // AERO_PPO_SEED env var; captured in run_config.json
 )
 
 // network layer
@@ -77,6 +93,14 @@ type globalConfig struct {
 	Delay       int `json:"Delay"`
 	JitterRange int `json:"JitterRange"`
 	Bandwidth   int `json:"Bandwidth"`
+
+	AEROModeEnabled          int    `json:"AEROModeEnabled"`
+	AEROModeEpochs           int    `json:"AEROModeEpochs"`
+	AEROBlocksPerShardEpoch  int    `json:"AEROBlocksPerShardEpoch"`
+	AEROTopKPrefixes         int    `json:"AEROTopKPrefixes"`
+	AEROMigrationCooldown    int    `json:"AEROMigrationCooldown"`
+	AEROReversalCooldown     int    `json:"AEROReversalCooldown"`
+	AEROMaxPendingMigrations int    `json:"AEROMaxPendingMigrations"`
 }
 
 func ReadConfigFile() {
@@ -126,7 +150,36 @@ func ReadConfigFile() {
 	Delay = config.Delay
 	JitterRange = config.JitterRange
 	Bandwidth = config.Bandwidth
+
+	AEROModeEnabled = config.AEROModeEnabled
+	AEROModeEpochs = config.AEROModeEpochs
+	if config.AEROBlocksPerShardEpoch > 0 {
+		AEROBlocksPerShardEpoch = config.AEROBlocksPerShardEpoch
+	}
+	if config.AEROTopKPrefixes > 0 {
+		AEROTopKPrefixes = config.AEROTopKPrefixes
+	}
+	if config.AEROMigrationCooldown > 0 {
+		AEROMigrationCooldown = config.AEROMigrationCooldown
+	}
+	if config.AEROReversalCooldown > 0 {
+		AEROReversalCooldown = config.AEROReversalCooldown
+	}
+	if config.AEROMaxPendingMigrations > 0 {
+		AEROMaxPendingMigrations = config.AEROMaxPendingMigrations
+	}
+
+	// Read run-identity from environment variables
+	if v := os.Getenv("AERO_REWARD_MODE"); v != "" {
+		AERORewardMode = v
+	}
+	if v := os.Getenv("AERO_PPO_SEED"); v != "" {
+		if seed, err := strconv.Atoi(v); err == nil {
+			AEROPPOSeed = seed
+		}
+	}
 }
+
 type AEROMigration struct {
 	Prefix string `json:"prefix"`
 	From   int    `json:"from"`

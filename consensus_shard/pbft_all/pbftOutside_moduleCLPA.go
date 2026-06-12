@@ -23,6 +23,8 @@ func (crom *CLPARelayOutsideModule) HandleMessageOutsidePBFT(msgType message.Mes
 		crom.handleRelayWithProof(content)
 	case message.CInject:
 		crom.handleInjectTx(content)
+	case message.CAEROMigration:
+		crom.pbftNode.handleAEROMigration(content)
 
 	// messages about CLPA
 	case message.CPartitionMsg:

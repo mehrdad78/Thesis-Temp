@@ -102,10 +102,16 @@ func (cphm *CLPAPbftInsideExtraHandleMod) HandleinCommit(cmsg *message.Commit) b
 			ssid := cphm.pbftNode.CurChain.Get_PartitionMap(tx.Sender)
 			rsid := cphm.pbftNode.CurChain.Get_PartitionMap(tx.Recipient)
 			if !tx.Relayed && ssid != cphm.pbftNode.ShardID {
-				log.Panic("incorrect tx")
+				sPrefix := params.AEROPrefixFromAddress(tx.Sender)
+				mapped, hasMap := params.GetAEROPrefixShard(sPrefix)
+				log.Panicf("incorrect tx: current_shard=%d relayed=%v sender=%s sender_shard=%d sender_prefix=%s prefix_mapped=%v prefix_shard=%d recipient=%s recipient_shard=%d",
+					cphm.pbftNode.ShardID, tx.Relayed, tx.Sender, ssid, sPrefix, hasMap, mapped, tx.Recipient, rsid)
 			}
 			if tx.Relayed && rsid != cphm.pbftNode.ShardID {
-				log.Panic("incorrect tx")
+				rPrefix := params.AEROPrefixFromAddress(tx.Recipient)
+				mapped, hasMap := params.GetAEROPrefixShard(rPrefix)
+				log.Panicf("incorrect tx: current_shard=%d relayed=%v sender=%s sender_shard=%d recipient=%s recipient_shard=%d recipient_prefix=%s prefix_mapped=%v prefix_shard=%d",
+					cphm.pbftNode.ShardID, tx.Relayed, tx.Sender, ssid, tx.Recipient, rsid, rPrefix, hasMap, mapped)
 			}
 			if rsid != cphm.pbftNode.ShardID {
 				relay1Txs = append(relay1Txs, tx)

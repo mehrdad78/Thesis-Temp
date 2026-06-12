@@ -13,14 +13,14 @@ import (
 	"blockEmulator/supervisor/supervisor_log"
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log"
 	"net"
 	"os"
+	"path/filepath"
 	"sync"
 	"time"
-	"fmt"
-    "path/filepath"
 )
 
 type Supervisor struct {
@@ -48,7 +48,7 @@ type Supervisor struct {
 	// diy, add more structures or classes here ...
 	AeroClient *AeroClient
 	EpochCount int
-	
+
 	AeroStateCollector *AEROStateCollector
 }
 
@@ -64,9 +64,6 @@ func (d *Supervisor) NewSupervisor(ip string, pcc *params.ChainConfig, committee
 	d.AeroClient = NewAeroClient("127.0.0.1:5000")
 	d.AeroStateCollector = NewAEROStateCollector(d, d.AeroClient)
 
-
-
-
 	switch committeeMethod {
 	case "CLPA_Broker":
 		d.comMod = committee.NewCLPACommitteeMod_Broker(d.Ip_nodeTable, d.Ss, d.sl, params.DatasetFile, params.TotalDataSize, params.TxBatchSize, params.ReconfigTimeGap)
@@ -75,16 +72,17 @@ func (d *Supervisor) NewSupervisor(ip string, pcc *params.ChainConfig, committee
 	case "Broker":
 		d.comMod = committee.NewBrokerCommitteeMod(d.Ip_nodeTable, d.Ss, d.sl, params.DatasetFile, params.TotalDataSize, params.TxBatchSize)
 	default:
-    relay := committee.NewRelayCommitteeModule(
-        d.Ip_nodeTable,
-        d.Ss,
-        d.sl,
-        params.DatasetFile,
-        params.TotalDataSize,
-        params.TxBatchSize,
-    )
-    relay.AeroClient = d.AeroClient     // ✅ attach AeroClient
-    d.comMod = relay
+		relay := committee.NewRelayCommitteeModule(
+			d.Ip_nodeTable,
+			d.Ss,
+			d.sl,
+			params.DatasetFile,
+			params.TotalDataSize,
+			params.TxBatchSize,
+		)
+		relay.AeroClient = d.AeroClient // ✅ attach AeroClient
+		relay.AeroCoordinator = d.AeroStateCollector
+		d.comMod = relay
 
 	}
 
@@ -117,34 +115,32 @@ func (d *Supervisor) NewSupervisor(ip string, pcc *params.ChainConfig, committee
 // Supervisor received the block information from the leaders, and handle these
 // message to measure the performances.
 func (d *Supervisor) handleBlockInfos(content []byte) {
-    bim := new(message.BlockInfoMsg)
-    err := json.Unmarshal(content, bim)
-    if err != nil {
-        log.Panic()
-    }
+	bim := new(message.BlockInfoMsg)
+	err := json.Unmarshal(content, bim)
+	if err != nil {
+		log.Panic()
+	}
 
-    if bim.BlockBodyLength == 0 {
-        d.Ss.StopGap_Inc()
-    } else {
-        d.Ss.StopGap_Reset()
-    }
+	if bim.BlockBodyLength == 0 {
+		d.Ss.StopGap_Inc()
+	} else {
+		d.Ss.StopGap_Reset()
+	}
 
-    d.comMod.HandleBlockInfo(bim)
+	d.comMod.HandleBlockInfo(bim)
 
-    // measure update
-    for _, measureMod := range d.testMeasureMods {
-        measureMod.UpdateMeasureRecord(bim)
-    }
+	// measure update
+	for _, measureMod := range d.testMeasureMods {
+		measureMod.UpdateMeasureRecord(bim)
+	}
 
-    // === AERO state aggregation ===
-    if d.AeroStateCollector != nil {
-        d.AeroStateCollector.Update(bim)
-    }
-    // NOTE: do not call d.AeroClient.RequestAction() here — AEROStateCollector.sendState already requests action.
-    // (remove or comment out the duplicated RequestAction block below)
+	// === AERO state aggregation ===
+	if d.AeroStateCollector != nil {
+		d.AeroStateCollector.Update(bim)
+	}
+	// NOTE: do not call d.AeroClient.RequestAction() here — AEROStateCollector.sendState already requests action.
+	// (remove or comment out the duplicated RequestAction block below)
 }
-
-
 
 // read transactions from dataFile. When the number of data is enough,
 // the Supervisor will do re-partition and send partitionMSG and txs to leaders.
@@ -222,64 +218,66 @@ func (d *Supervisor) TcpListen() {
 
 // close Supervisor, and record the data in .csv file
 func (d *Supervisor) CloseSupervisor() {
-    if d.AeroClient != nil {
-        d.AeroClient.Close()
-    }
+	if d.AeroClient != nil {
+		d.AeroClient.Close()
+	}
 
-    d.sl.Slog.Println("Closing...")
-    
-    // Create results directory
-    outDir := filepath.Join("results", "AERO")
-    if err := ensureDir(outDir); err != nil {  // Using the existing ensureDir
-        log.Printf("[ERROR] Failed to create results directory: %v", err)
-    }
+	d.sl.Slog.Println("Closing...")
 
-    // Save metrics to CSV
-    resultsFile := filepath.Join(outDir, "final_metrics.csv")
-    f, err := os.OpenFile(resultsFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
-    if err != nil {
-        log.Printf("[ERROR] Failed to open results file: %v", err)
-        return
-    }
-    defer f.Close()
+	// Create results directory
+	outDir := params.AERORunDir
+	if outDir == "" {
+		outDir = filepath.Join("results", "AERO")
+	}
+	if err := ensureDir(outDir); err != nil { // Using the existing ensureDir
+		log.Printf("[ERROR] Failed to create results directory: %v", err)
+	}
 
-    // Collect metrics
-    var metrics = make(map[string]float64)
-    for _, measureMod := range d.testMeasureMods {
-        name := measureMod.OutputMetricName()
-        records, _ := measureMod.OutputRecord()
-        if len(records) > 0 {
-            metrics[name] = records[0]
-            d.sl.Slog.Printf("%s: %.6f\n", name, records[0])
-        }
-    }
+	// Save metrics to CSV
+	resultsFile := filepath.Join(outDir, "final_metrics.csv")
+	f, err := os.OpenFile(resultsFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+	if err != nil {
+		log.Printf("[ERROR] Failed to open results file: %v", err)
+		return
+	}
+	defer f.Close()
 
-    // Write metrics to CSV
-    timestamp := time.Now().Unix()
-    _, err = fmt.Fprintf(f, "%d,%.6f,%.6f,%.6f\n",
-        timestamp,
-        metrics["Average_TPS"],
-        metrics["CrossTxRate"],
-        metrics["TCL"])
-    
-    if err != nil {
-        log.Printf("[ERROR] Failed to write metrics: %v", err)
-    } else {
-        log.Printf("[AERO] Saved final metrics to %s", resultsFile)
-    }
+	// Collect metrics
+	var metrics = make(map[string]float64)
+	for _, measureMod := range d.testMeasureMods {
+		name := measureMod.OutputMetricName()
+		records, _ := measureMod.OutputRecord()
+		if len(records) > 0 {
+			metrics[name] = records[0]
+			d.sl.Slog.Printf("%s: %.6f\n", name, records[0])
+		}
+	}
 
-    // Write metrics to CSV (append a "final_metrics" line compatible with plot_metrics.py)
-    tps := metrics["Average_TPS"]
-    lat := metrics["TCL"]           // or metrics["Latency"] if you have one
-    cross := metrics["CrossTxRate"]
-    total := metrics["Total_Tx"]    // optional, may be 0
+	// Write metrics to CSV
+	timestamp := time.Now().Unix()
+	tps := metrics["Average_TPS"]
+	lat := metrics["Transaction_Confirm_Latency"]
+	cross := metrics["CrossTransaction_ratio"]
+	total := metrics["Tx_number"]
 
-    if _, err := fmt.Fprintf(f, "final_metrics,%.6f,%.6f,%.6f,%.0f\n", tps, lat, cross, total); err != nil {
-        log.Printf("[ERROR] Failed to write final_metrics: %v", err)
-    } else {
-        log.Printf("[AERO] Saved final metrics to %s", resultsFile)
-    }
+	_, err = fmt.Fprintf(f, "%d,%.6f,%.6f,%.6f\n",
+		timestamp,
+		tps,
+		cross,
+		lat)
 
-    networks.CloseAllConnInPool()
-    d.tcpLn.Close()
+	if err != nil {
+		log.Printf("[ERROR] Failed to write metrics: %v", err)
+	} else {
+		log.Printf("[AERO] Saved final metrics to %s", resultsFile)
+	}
+
+	if _, err := fmt.Fprintf(f, "final_metrics,%.6f,%.6f,%.6f,%.0f\n", tps, lat, cross, total); err != nil {
+		log.Printf("[ERROR] Failed to write final_metrics: %v", err)
+	} else {
+		log.Printf("[AERO] Saved final metrics to %s", resultsFile)
+	}
+
+	networks.CloseAllConnInPool()
+	d.tcpLn.Close()
 }

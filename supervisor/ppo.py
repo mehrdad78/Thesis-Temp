@@ -15,6 +15,9 @@ from torch.utils.tensorboard import SummaryWriter
 from aero_env import AeroEnv
 
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+
 
 @dataclass
 class Args:
@@ -36,15 +39,15 @@ class Args:
     """whether to capture videos of the agent performances (check out `videos` folder)"""
 
     # Algorithm specific arguments
-    env_id: str = "CartPole-v1"
+    env_id: str = "AeroEnv"
     """the id of the environment"""
     total_timesteps: int = 2_000_000
     """total timesteps of the experiments"""
     learning_rate: float = 2.5e-4
     """the learning rate of the optimizer"""
-    num_envs: int = 4
+    num_envs: int = 1
     """the number of parallel game environments"""
-    num_steps: int = 128
+    num_steps: int = 16
     """the number of steps to run in each environment per policy rollout"""
     anneal_lr: bool = True
     """Toggle learning rate annealing for policy and value networks"""
@@ -62,7 +65,7 @@ class Args:
     """the surrogate clipping coefficient"""
     clip_vloss: bool = True
     """Toggles whether or not to use a clipped loss for the value function, as per the paper."""
-    ent_coef: float = 0.01
+    ent_coef: float = 0.001
     """coefficient of the entropy"""
     vf_coef: float = 0.5
     """coefficient of the value function"""
@@ -78,6 +81,20 @@ class Args:
     """the mini-batch size (computed in runtime)"""
     num_iterations: int = 0
     """the number of iterations (computed in runtime)"""
+    num_shards: int = 4
+    """number of BlockEmulator shards"""
+    top_k_prefixes: int = 16
+    """number of prefix candidates exposed by the Go supervisor"""
+    max_epochs: int = 500
+    """maximum AERO epochs per simulator run"""
+    reward_mode: str = "aero_plus"
+    """reward mode: apr, apr_v2, baseline, thesis, targeted, cstx_strict, balance, conservative, throughput, cstx_guard, cstx_minimize, or aero_plus"""
+    output_dir: str = os.path.join(PROJECT_ROOT, "results", "AERO")
+    """directory where PPO logs and model checkpoints are saved"""
+    checkpoint_path: str = os.path.join(SCRIPT_DIR, "aero_plus_policy.pt")
+    """latest policy checkpoint, updated after every PPO iteration"""
+    resume: bool = False
+    """resume from checkpoint_path when the network shape matches"""
 
 
 def make_env(env_id, idx, capture_video, run_name):
@@ -91,6 +108,23 @@ def make_env(env_id, idx, capture_video, run_name):
         return env
 
     return thunk
+
+
+def maybe_log_info_scalar(writer, infos, key, global_step, tag=None):
+    if key not in infos:
+        return
+    values = np.asarray(infos[key], dtype=object)
+    mask = np.asarray(infos.get(f"_{key}", np.ones(values.shape, dtype=bool)), dtype=bool)
+    if values.shape == ():
+        value = values.item()
+    else:
+        selected = values[mask]
+        if selected.size == 0:
+            return
+        value = selected[0]
+    if value is None:
+        return
+    writer.add_scalar(tag or f"env/{key}", float(value), global_step)
 
 
 def layer_init(layer, std=np.sqrt(2), bias_const=0.0):
@@ -146,7 +180,9 @@ if __name__ == "__main__":
             monitor_gym=True,
             save_code=True,
         )
-    writer = SummaryWriter(f"runs/{run_name}")
+    run_dir = os.path.join(args.output_dir, run_name)
+    os.makedirs(run_dir, exist_ok=True)
+    writer = SummaryWriter(os.path.join(run_dir, "tensorboard"))
     writer.add_text(
         "hyperparameters",
         "|param|value|\n|-|-|\n%s" % ("\n".join([f"|{key}|{value}|" for key, value in vars(args).items()])),
@@ -161,13 +197,29 @@ if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
 
     # env setup
-    envs = gym.vector.SyncVectorEnv(
-        [lambda: AeroEnv(host="127.0.0.1", port=5000 + i, num_shards=4, max_epochs=500)
-        for i in range(args.num_envs)]
-    )
+    env_fns = []
+    for i in range(args.num_envs):
+        port = 5000 + i
+        env_fns.append(
+            lambda port=port: AeroEnv(
+                host="127.0.0.1",
+                port=port,
+                num_shards=args.num_shards,
+                top_k_prefixes=args.top_k_prefixes,
+                max_epochs=args.max_epochs,
+                reward_mode=args.reward_mode,
+            )
+        )
+    envs = gym.vector.SyncVectorEnv(env_fns)
     assert isinstance(envs.single_action_space, gym.spaces.Discrete), "only discrete action space is supported"
 
     agent = Agent(envs).to(device)
+    if args.resume and os.path.exists(args.checkpoint_path):
+        try:
+            agent.load_state_dict(torch.load(args.checkpoint_path, map_location=device, weights_only=True))
+            print(f"Loaded policy checkpoint from {args.checkpoint_path}")
+        except (RuntimeError, ValueError) as exc:
+            print(f"Ignoring incompatible policy checkpoint {args.checkpoint_path}: {exc}")
     optimizer = optim.Adam(agent.parameters(), lr=args.learning_rate, eps=1e-5)
 
     # ALGO Logic: Storage setup
@@ -209,6 +261,24 @@ if __name__ == "__main__":
             next_done = np.logical_or(terminations, truncations)
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(next_done).to(device)
+
+            for key in ("u_t", "norm_var_t", "tps_t", "reward"):
+                maybe_log_info_scalar(writer, infos, key, global_step)
+            writer.add_scalar("actions/migration_intensity", float(action[0].item()), global_step)
+
+            for key in (
+                "apr_mu",
+                "apr_sigma",
+                "apr_target",
+                "apr_P_t",
+                "apr_g_t",
+                "apr_prev_u_t",
+                "apr_delta_u",
+                "apr_soft_gap",
+                "apr_hard_gap",
+                "apr_reward_unclipped",
+            ):
+                maybe_log_info_scalar(writer, infos, key, global_step, tag=f"apr/{key[4:]}")
 
             if "final_info" in infos:
                 for info in infos["final_info"]:
@@ -310,9 +380,11 @@ if __name__ == "__main__":
         writer.add_scalar("losses/explained_variance", explained_var, global_step)
         print("SPS:", int(global_step / (time.time() - start_time)))
         writer.add_scalar("charts/SPS", int(global_step / (time.time() - start_time)), global_step)
+        torch.save(agent.state_dict(), args.checkpoint_path)
         
-    torch.save(agent.state_dict(), "aero_policy.pt")
-    print("✅ Saved trained policy to aero_policy.pt")
+    policy_path = os.path.join(run_dir, "aero_policy.pt")
+    torch.save(agent.state_dict(), policy_path)
+    print(f"Saved trained policy to {policy_path}")
 
     envs.close()
     writer.close()

@@ -22,6 +22,8 @@ func (rrom *RawRelayOutsideModule) HandleMessageOutsidePBFT(msgType message.Mess
 		rrom.handleRelayWithProof(content)
 	case message.CInject:
 		rrom.handleInjectTx(content)
+	case message.CAEROMigration:
+		rrom.pbftNode.handleAEROMigration(content)
 	default:
 	}
 	return true
