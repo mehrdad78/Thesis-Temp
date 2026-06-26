@@ -51,13 +51,16 @@ var (
 	AERORunDir              = "" // Filled at runtime by the supervisor
 
 	// Migration safety parameters (overridable via paramsConfig.json)
-	AEROMigrationCooldown    = 16 // Normal cooldown between migrations of the same prefix (epochs)
-	AEROReversalCooldown     = 48 // Cooldown before a direct reversal migration is allowed (epochs)
-	AEROMaxPendingMigrations = 8  // Maximum migrations queued per batch boundary
+	AEROMigrationCooldown        = 16     // Normal cooldown between migrations of the same prefix (epochs)
+	AEROReversalCooldown         = 48     // Cooldown before a direct reversal migration is allowed (epochs)
+	AEROMaxPendingMigrations     = 8      // Maximum migrations queued per batch boundary
+	AEROMinMigrationGainFraction = 0.0025 // Minimum CSTX reduction relative to the current window
+	AEROFastDrainEnabled         = 1      // Accept the consecutive-empty-block threshold as a safe boundary
 
 	// Run identity — filled from environment variables at startup
-	AERORewardMode = "" // AERO_REWARD_MODE env var; captured in run_config.json
-	AEROPPOSeed    = 0  // AERO_PPO_SEED env var; captured in run_config.json
+	AEROExperimentProfile = "" // baseline or plus; captured in run_config.json
+	AERORewardMode        = "" // AERO_REWARD_MODE env var; captured in run_config.json
+	AEROPPOSeed           = 0  // AERO_PPO_SEED env var; captured in run_config.json
 )
 
 // network layer
@@ -94,13 +97,38 @@ type globalConfig struct {
 	JitterRange int `json:"JitterRange"`
 	Bandwidth   int `json:"Bandwidth"`
 
-	AEROModeEnabled          int    `json:"AEROModeEnabled"`
-	AEROModeEpochs           int    `json:"AEROModeEpochs"`
-	AEROBlocksPerShardEpoch  int    `json:"AEROBlocksPerShardEpoch"`
-	AEROTopKPrefixes         int    `json:"AEROTopKPrefixes"`
-	AEROMigrationCooldown    int    `json:"AEROMigrationCooldown"`
-	AEROReversalCooldown     int    `json:"AEROReversalCooldown"`
-	AEROMaxPendingMigrations int    `json:"AEROMaxPendingMigrations"`
+	AEROModeEnabled              int     `json:"AEROModeEnabled"`
+	AEROModeEpochs               int     `json:"AEROModeEpochs"`
+	AEROBlocksPerShardEpoch      int     `json:"AEROBlocksPerShardEpoch"`
+	AEROTopKPrefixes             int     `json:"AEROTopKPrefixes"`
+	AEROMigrationCooldown        int     `json:"AEROMigrationCooldown"`
+	AEROReversalCooldown         int     `json:"AEROReversalCooldown"`
+	AEROMaxPendingMigrations     int     `json:"AEROMaxPendingMigrations"`
+	AEROMinMigrationGainFraction float64 `json:"AEROMinMigrationGainFraction"`
+	AEROFastDrainEnabled         int     `json:"AEROFastDrainEnabled"`
+}
+
+func applyAEROExperimentProfile(profile string) bool {
+	switch profile {
+	case "":
+		return true
+	case "baseline":
+		AEROExperimentProfile = profile
+		AEROModeEnabled = 1
+		AEROMaxPendingMigrations = 4
+		AEROMinMigrationGainFraction = 0.0025
+		AEROFastDrainEnabled = 0
+		return true
+	case "plus":
+		AEROExperimentProfile = profile
+		AEROModeEnabled = 1
+		AEROMaxPendingMigrations = 2
+		AEROMinMigrationGainFraction = 0.005
+		AEROFastDrainEnabled = 1
+		return true
+	default:
+		return false
+	}
 }
 
 func ReadConfigFile() {
@@ -168,8 +196,15 @@ func ReadConfigFile() {
 	if config.AEROMaxPendingMigrations > 0 {
 		AEROMaxPendingMigrations = config.AEROMaxPendingMigrations
 	}
+	if config.AEROMinMigrationGainFraction > 0 {
+		AEROMinMigrationGainFraction = config.AEROMinMigrationGainFraction
+	}
+	AEROFastDrainEnabled = config.AEROFastDrainEnabled
 
 	// Read run-identity from environment variables
+	if profile := os.Getenv("AERO_EXPERIMENT_PROFILE"); !applyAEROExperimentProfile(profile) {
+		log.Fatalf("Unknown AERO_EXPERIMENT_PROFILE %q; expected baseline or plus", profile)
+	}
 	if v := os.Getenv("AERO_REWARD_MODE"); v != "" {
 		AERORewardMode = v
 	}

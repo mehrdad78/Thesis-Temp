@@ -65,6 +65,9 @@ func (bc *BlockChain) Update_PartitionMap(key string, val uint64) {
 func (bc *BlockChain) Get_PartitionMap(key string) uint64 {
 	bc.pmlock.RLock()
 	defer bc.pmlock.RUnlock()
+	if shard, ok := params.GetAEROPrefixShardForAddress(key); ok {
+		return shard
+	}
 	if _, ok := bc.PartitionMap[key]; !ok {
 		return uint64(utils.Addr2Shard(key))
 	}

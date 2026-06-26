@@ -38,8 +38,6 @@ type prefixWindowStats struct {
 	TargetCounts map[uint64]float64
 }
 
-const aeroMinMigrationGainFraction = 0.0025
-
 // AEROStateCollector aggregates per-shard and per-prefix stats over a full AERO epoch.
 type AEROStateCollector struct {
 	mu sync.Mutex
@@ -134,9 +132,12 @@ func checkpointSHA256(path string) string {
 	return hex.EncodeToString(h.Sum(nil))
 }
 
-
 func NewAEROStateCollector(sv *Supervisor, client *AeroClient) *AEROStateCollector {
-	runDir := filepath.Join("results", "AERO", time.Now().Format("run-20060102-150405"))
+	runName := time.Now().Format("run-20060102-150405")
+	if params.AEROExperimentProfile != "" {
+		runName = fmt.Sprintf("%s-%s-seed-%d", runName, params.AEROExperimentProfile, params.AEROPPOSeed)
+	}
+	runDir := filepath.Join("results", "AERO", runName)
 	if params.AERORunDir != "" {
 		runDir = params.AERORunDir
 	} else {
@@ -204,11 +205,14 @@ func (a *AEROStateCollector) writeRunConfig() {
 	commit, dirty := gitCommit()
 
 	// Locate the policy checkpoint: prefer CWD/supervisor/, fall back to "./supervisor/"
-	checkpointPath := filepath.Join("supervisor", "aero_plus_policy.pt")
-	if cwd, err := os.Getwd(); err == nil {
-		candidate := filepath.Join(cwd, "supervisor", "aero_plus_policy.pt")
-		if _, statErr := os.Stat(candidate); statErr == nil {
-			checkpointPath = candidate
+	checkpointPath := os.Getenv("AERO_CHECKPOINT_PATH")
+	if checkpointPath == "" {
+		checkpointPath = filepath.Join("supervisor", "aero_plus_policy.pt")
+		if cwd, err := os.Getwd(); err == nil {
+			candidate := filepath.Join(cwd, "supervisor", "aero_plus_policy.pt")
+			if _, statErr := os.Stat(candidate); statErr == nil {
+				checkpointPath = candidate
+			}
 		}
 	}
 	cksum := checkpointSHA256(checkpointPath)
@@ -219,35 +223,38 @@ func (a *AEROStateCollector) writeRunConfig() {
 	}
 
 	cfg := map[string]any{
-		"timestamp":                      time.Now().Format(time.RFC3339),
-		"shards":                         params.ShardNum,
-		"nodes_per_shard":                params.NodesInShard,
-		"consensus_method":               params.ConsensusMethod,
-		"block_interval_ms":              params.Block_Interval,
-		"block_size":                     params.MaxBlockSize_global,
-		"inject_speed":                   params.InjectSpeed,
-		"total_data_size":                params.TotalDataSize,
-		"tx_batch_size":                  params.TxBatchSize,
-		"dataset_file":                   params.DatasetFile,
-		"aero_mode_enabled":              params.AEROModeEnabled,
-		"aero_mode_epochs":               params.AEROModeEpochs,
-		"aero_blocks_per_shard_epoch":    params.AEROBlocksPerShardEpoch,
-		"aero_logical_blocks_per_epoch":  a.blocksPerEpoch,
-		"aero_top_k_prefixes":            params.AEROTopKPrefixes,
-		"aero_migration_cooldown_epochs": a.migrationCooldown,
-		"aero_reversal_cooldown_epochs":  a.reversalCooldown,
-		"aero_max_pending_migrations":    a.maxPendingMigrations,
-		"aero_min_migration_gain_ratio":  aeroMinMigrationGainFraction,
-		"aero_group_prefix_hex_length":   params.AEROGroupPrefixHexLength,
+		"timestamp":                        time.Now().Format(time.RFC3339),
+		"shards":                           params.ShardNum,
+		"nodes_per_shard":                  params.NodesInShard,
+		"consensus_method":                 params.ConsensusMethod,
+		"block_interval_ms":                params.Block_Interval,
+		"block_size":                       params.MaxBlockSize_global,
+		"inject_speed":                     params.InjectSpeed,
+		"total_data_size":                  params.TotalDataSize,
+		"tx_batch_size":                    params.TxBatchSize,
+		"dataset_file":                     params.DatasetFile,
+		"aero_mode_enabled":                params.AEROModeEnabled,
+		"aero_mode_epochs":                 params.AEROModeEpochs,
+		"aero_blocks_per_shard_epoch":      params.AEROBlocksPerShardEpoch,
+		"aero_logical_blocks_per_epoch":    a.blocksPerEpoch,
+		"aero_top_k_prefixes":              params.AEROTopKPrefixes,
+		"aero_migration_cooldown_epochs":   a.migrationCooldown,
+		"aero_reversal_cooldown_epochs":    a.reversalCooldown,
+		"aero_max_pending_migrations":      a.maxPendingMigrations,
+		"aero_min_migration_gain_ratio":    params.AEROMinMigrationGainFraction,
+		"aero_min_migration_gain_fraction": params.AEROMinMigrationGainFraction,
+		"aero_fast_drain_enabled":          params.AEROFastDrainEnabled,
+		"aero_group_prefix_hex_length":     params.AEROGroupPrefixHexLength,
 		// Run identity
-		"git_commit":              commit,
-		"git_dirty":               dirty,
-		"reward_mode":             params.AERORewardMode,
-		"ppo_seed":                params.AEROPPOSeed,
-		"checkpoint_path":         checkpointPath,
-		"checkpoint_sha256":       cksum,
-		"go_launch_args":          importArgs,
-		"noop_only":               os.Getenv("AERO_NOOP_ONLY") == "1",
+		"experiment_profile": params.AEROExperimentProfile,
+		"git_commit":         commit,
+		"git_dirty":          dirty,
+		"reward_mode":        params.AERORewardMode,
+		"ppo_seed":           params.AEROPPOSeed,
+		"checkpoint_path":    checkpointPath,
+		"checkpoint_sha256":  cksum,
+		"go_launch_args":     importArgs,
+		"noop_only":          os.Getenv("AERO_NOOP_ONLY") == "1",
 	}
 	data, err := json.MarshalIndent(cfg, "", "  ")
 	if err != nil {
@@ -423,8 +430,7 @@ func (a *AEROStateCollector) Update(bim *message.BlockInfoMsg) {
 	a.epochIndex++
 	a.sendState()
 	if a.checkConvergence() {
-		log.Printf("[AERO] convergence detected over %d AERO epochs", a.convergenceWindow)
-		a.triggerStop()
+		log.Printf("[AERO] convergence detected over %d AERO epochs; continuing the fixed-size workload", a.convergenceWindow)
 	}
 	a.rotateWindow()
 }
@@ -525,15 +531,6 @@ func (a *AEROStateCollector) checkConvergence() bool {
 	return maxChangeU < a.convergenceThresh && maxChangeV < a.convergenceThresh
 }
 
-func (a *AEROStateCollector) triggerStop() {
-	if a.supervisor != nil && a.supervisor.Ss != nil {
-		for i := 0; i < int(a.supervisor.ChainConfig.ShardNums)*3; i++ {
-			a.supervisor.Ss.StopGap_Inc()
-		}
-		log.Printf("[AERO] Stop signal sent to supervisor")
-	}
-}
-
 func (a *AEROStateCollector) sortedPrefixCandidates(totalTx float64, shardLoads map[uint64]float64) []map[string]any {
 	type scoredPrefix struct {
 		stats          *prefixWindowStats
@@ -549,7 +546,7 @@ func (a *AEROStateCollector) sortedPrefixCandidates(totalTx float64, shardLoads 
 	if maxTargetLoad < 1 {
 		maxTargetLoad = 1
 	}
-	minBenefit := math.Max(1.0, totalTx*aeroMinMigrationGainFraction)
+	minBenefit := math.Max(1.0, totalTx*params.AEROMinMigrationGainFraction)
 	pendingPrefixes := make(map[string]struct{}, len(a.pendingMigrations))
 	for _, mig := range a.pendingMigrations {
 		pendingPrefixes[normalizePrefix(mig.Prefix)] = struct{}{}
@@ -887,7 +884,7 @@ func (a *AEROStateCollector) sanitizeMigrations(migs []params.AEROMigration, tot
 	minBenefit := 1.0
 	maxTargetLoad := totalTx / math.Max(float64(params.ShardNum), 1) * 1.15
 	if totalTx > 0 {
-		minBenefit = math.Max(1.0, totalTx*aeroMinMigrationGainFraction)
+		minBenefit = math.Max(1.0, totalTx*params.AEROMinMigrationGainFraction)
 	}
 
 	clean := make([]params.AEROMigration, 0, len(migs))

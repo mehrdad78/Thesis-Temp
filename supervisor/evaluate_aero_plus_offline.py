@@ -10,6 +10,7 @@ from pathlib import Path
 class ReplayResult:
     prefix_hex_length: int
     migration_budget: int
+    min_gain_fraction: float
     baseline_cstx_ratio: float
     cumulative_cstx_ratio: float
     final_partition_cstx_ratio: float
@@ -198,6 +199,7 @@ def replay(
     return ReplayResult(
         prefix_hex_length=prefix_hex_length,
         migration_budget=migration_budget,
+        min_gain_fraction=min_gain_fraction,
         baseline_cstx_ratio=baseline_cross / total,
         cumulative_cstx_ratio=cumulative_cross / total,
         final_partition_cstx_ratio=final_cross / total,
@@ -211,7 +213,7 @@ def replay(
 
 def print_results(results):
     header = (
-        "prefix budget baseline cumulative final migrations unique reversals "
+        "prefix budget min_gain baseline cumulative final migrations unique reversals "
         "mean_max_source peak_source"
     )
     print(header)
@@ -219,6 +221,7 @@ def print_results(results):
         print(
             f"{result.prefix_hex_length:>6} "
             f"{result.migration_budget:>6} "
+            f"{result.min_gain_fraction:>8.4f} "
             f"{result.baseline_cstx_ratio:>8.4f} "
             f"{result.cumulative_cstx_ratio:>10.4f} "
             f"{result.final_partition_cstx_ratio:>7.4f} "
@@ -243,6 +246,7 @@ def main():
     parser.add_argument("--num-shards", type=int, default=4)
     parser.add_argument("--prefix-lengths", type=int, nargs="+", default=[1, 2, 3, 4, 40])
     parser.add_argument("--migration-budgets", type=int, nargs="+", default=[1, 2, 4, 8])
+    parser.add_argument("--min-gain-fractions", type=float, nargs="+", default=[0.0025])
     parser.add_argument("--json-output", type=Path)
     args = parser.parse_args()
 
@@ -257,9 +261,11 @@ def main():
             batch_size=args.batch_size,
             prefix_hex_length=prefix_length,
             migration_budget=budget,
+            min_gain_fraction=min_gain_fraction,
         )
         for prefix_length in args.prefix_lengths
         for budget in args.migration_budgets
+        for min_gain_fraction in args.min_gain_fractions
     ]
     print_results(results)
 

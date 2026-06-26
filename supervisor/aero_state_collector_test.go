@@ -87,6 +87,38 @@ func TestCandidateRejectsSourceInjectionHotspot(t *testing.T) {
 	}
 }
 
+func TestCandidateRespectsConfiguredMinimumMigrationGain(t *testing.T) {
+	oldShardNum := params.ShardNum
+	oldMinGain := params.AEROMinMigrationGainFraction
+	params.ShardNum = 4
+	params.AEROMinMigrationGainFraction = 0.05
+	defer func() {
+		params.ShardNum = oldShardNum
+		params.AEROMinMigrationGainFraction = oldMinGain
+	}()
+
+	account := "0:0"
+	collector := &AEROStateCollector{
+		prefixStats: map[string]*prefixWindowStats{
+			account: {
+				Prefix:       account,
+				Shard:        0,
+				CSTX:         2,
+				Total:        2,
+				Outgoing:     0,
+				TargetCounts: map[uint64]float64{1: 2},
+			},
+		},
+		prevPrefixStats: make(map[string]map[string]float64),
+		sourceLoads:     map[uint64]float64{0: 25, 1: 25, 2: 25, 3: 25},
+	}
+	loads := map[uint64]float64{0: 25, 1: 25, 2: 25, 3: 25}
+
+	if candidates := collector.sortedPrefixCandidates(100, loads); len(candidates) != 0 {
+		t.Fatalf("expected gain below configured threshold to be rejected, got %#v", candidates)
+	}
+}
+
 func TestWindowTPSUsesElapsedTime(t *testing.T) {
 	collector := &AEROStateCollector{
 		windowStart: time.Unix(10, 0),

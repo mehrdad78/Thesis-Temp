@@ -88,7 +88,7 @@ class Args:
     max_epochs: int = 500
     """maximum AERO epochs per simulator run"""
     reward_mode: str = "aero_plus"
-    """reward mode: apr, apr_v2, baseline, thesis, targeted, cstx_strict, balance, conservative, throughput, cstx_guard, cstx_minimize, or aero_plus"""
+    """reward mode: apr, apr_v2, baseline, thesis, targeted, cstx_strict, balance, conservative, throughput, cstx_guard, cstx_minimize, aero_plus, or constrained"""
     output_dir: str = os.path.join(PROJECT_ROOT, "results", "AERO")
     """directory where PPO logs and model checkpoints are saved"""
     checkpoint_path: str = os.path.join(SCRIPT_DIR, "aero_plus_policy.pt")

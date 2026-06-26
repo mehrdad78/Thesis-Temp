@@ -1,4 +1,5 @@
 import argparse
+import csv
 import glob
 import json
 import os
@@ -25,6 +26,21 @@ def read_json(path):
         return None
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def read_final_metrics_record(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, newline="", encoding="utf-8") as handle:
+        for row in csv.reader(handle):
+            if row and row[0] == "final_metrics" and len(row) >= 5:
+                return {
+                    "tps": float(row[1]),
+                    "latency": float(row[2]),
+                    "cstx_ratio": float(row[3]),
+                    "tx_count": float(row[4]),
+                }
+    return None
 
 
 def project_root():
@@ -82,6 +98,7 @@ def main():
     shard_stats = read_csv(os.path.join(run_dir, "epoch_shard_stats.csv"))
     tx_matrix = read_csv(os.path.join(run_dir, "tx_matrix_epoch.csv"))
     final_metrics = read_csv(os.path.join(run_dir, "final_metrics.csv"))
+    final_record = read_final_metrics_record(os.path.join(run_dir, "final_metrics.csv"))
     injection = read_csv(os.path.join(run_dir, "injection_assignment.csv"))
     migrations = read_csv(os.path.join(run_dir, "migrations.csv"))
     run_config = read_json(os.path.join(run_dir, "run_config.json"))
@@ -104,8 +121,11 @@ def main():
         # Run identity metadata
         print("run identity:")
         identity_keys = [
-            "git_commit", "git_dirty", "reward_mode", "ppo_seed",
-            "checkpoint_sha256", "noop_only",
+            "experiment_profile", "git_commit", "git_dirty", "reward_mode",
+            "ppo_seed", "checkpoint_path", "checkpoint_sha256", "noop_only",
+            "aero_max_pending_migrations",
+            "aero_min_migration_gain_fraction",
+            "aero_fast_drain_enabled",
         ]
         for k in identity_keys:
             v = run_config.get(k)
@@ -159,6 +179,8 @@ def main():
     if final_metrics is not None:
         print("final_metrics:")
         print(final_metrics.to_string(index=False, header=False))
+    if final_record is not None:
+        print(f"completed transaction count: {final_record['tx_count']:.0f}")
 
     if migrations is not None:
         print(f"migrations rows: {len(migrations)}")
@@ -182,6 +204,16 @@ def main():
     ok = True
     if metrics is None or len(metrics[metrics["total_tx"] > 0]) < 50:
         print("WARN: fewer than 50 nonzero AERO metric rows")
+        ok = False
+    if final_record is None:
+        print("WARN: final_metrics row is missing")
+        ok = False
+    elif run_config and final_record["tx_count"] != float(run_config.get("total_data_size", 0)):
+        print(
+            "WARN: incomplete final_metrics row: "
+            f"tx_count={final_record['tx_count']:.0f}, "
+            f"expected={float(run_config.get('total_data_size', 0)):.0f}"
+        )
         ok = False
     if shard_stats is None or len(active_shards) < 2:
         print("WARN: fewer than 2 active source shards in epoch_shard_stats")

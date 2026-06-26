@@ -32,7 +32,7 @@ SCRIPT_DIR = Path(__file__).parent
 RESULTS_DIR = SCRIPT_DIR  # results/AERO/
 
 
-def load_final_metrics(run_dir: Path) -> Optional[dict]:
+def load_final_metrics(run_dir: Path, expected_tx_count: Optional[float] = None) -> Optional[dict]:
     """Load final_metrics.csv from a run directory."""
     path = run_dir / "final_metrics.csv"
     if not path.exists():
@@ -44,12 +44,17 @@ def load_final_metrics(run_dir: Path) -> Optional[dict]:
                 parts = line.split(",")
                 if len(parts) >= 5:
                     try:
-                        return {
+                        result = {
                             "tps": float(parts[1]),
                             "latency": float(parts[2]),
                             "cstx_ratio": float(parts[3]),
                             "tx_count": float(parts[4]),
                         }
+                        if (
+                            expected_tx_count is None
+                            or result["tx_count"] == expected_tx_count
+                        ):
+                            return result
                     except ValueError:
                         pass
     return None
@@ -98,20 +103,47 @@ def load_workload_weighted_cstx(run_dir: Path) -> Optional[float]:
     return total_u_weighted / total_n
 
 
+def load_applied_migrations(run_dir: Path) -> int:
+    path = run_dir / "migrations.csv"
+    if not path.exists():
+        return 0
+    with open(path) as f:
+        return sum(
+            1
+            for row in csv.DictReader(f)
+            if row.get("status", "").strip() == "applied"
+        )
+
+
+def load_boundary_wait_seconds(run_dir: Path) -> Optional[float]:
+    path = run_dir / "aero_batch_progress.csv"
+    if not path.exists():
+        return None
+    total = 0.0
+    with open(path) as f:
+        for row in csv.DictReader(f):
+            try:
+                total += float(row["wait_seconds"])
+            except (KeyError, ValueError):
+                pass
+    return total
+
+
 def collect_runs(run_dirs: list[Path]) -> list[dict]:
     """Load metrics from each run directory."""
     rows = []
     for run_dir in run_dirs:
         if not run_dir.is_dir():
             continue
-        final = load_final_metrics(run_dir)
-        if final is None:
-            print(f"  [skip] {run_dir.name}: no final_metrics.csv")
-            continue
         cfg = load_run_config(run_dir)
+        final = load_final_metrics(run_dir, cfg.get("total_data_size"))
+        if final is None:
+            print(f"  [skip] {run_dir.name}: no complete final_metrics row")
+            continue
         weighted_cstx = load_workload_weighted_cstx(run_dir)
         row = {
             "run": run_dir.name,
+            "experiment_profile": cfg.get("experiment_profile", ""),
             "reward_mode": cfg.get("reward_mode", ""),
             "ppo_seed": cfg.get("ppo_seed", ""),
             "git_commit": cfg.get("git_commit", "")[:10],
@@ -127,6 +159,8 @@ def collect_runs(run_dirs: list[Path]) -> list[dict]:
             "final_cstx": final["cstx_ratio"],
             "tx_count": final["tx_count"],
             "workload_weighted_cstx": weighted_cstx,
+            "applied_migrations": load_applied_migrations(run_dir),
+            "boundary_wait_seconds": load_boundary_wait_seconds(run_dir),
         }
         rows.append(row)
     return rows
@@ -136,7 +170,9 @@ def group_by_condition(rows: list[dict]) -> dict[str, list[dict]]:
     """Group rows by (reward_mode, noop_only) condition key."""
     groups: dict[str, list[dict]] = {}
     for row in rows:
-        if row["noop_only"]:
+        if row["experiment_profile"]:
+            key = row["experiment_profile"]
+        elif row["noop_only"]:
             key = "noop_baseline"
         elif row["reward_mode"]:
             key = row["reward_mode"]
@@ -170,11 +206,15 @@ def summarise(groups: dict[str, list[dict]]) -> list[dict]:
         cstx_vals = [r["final_cstx"] for r in rows if r["final_cstx"] is not None]
         lat_vals = [r["final_latency"] for r in rows if r["final_latency"] is not None]
         wcstx_vals = [r["workload_weighted_cstx"] for r in rows if r["workload_weighted_cstx"] is not None]
+        migration_vals = [float(r["applied_migrations"]) for r in rows]
+        wait_vals = [r["boundary_wait_seconds"] for r in rows if r["boundary_wait_seconds"] is not None]
 
         tps_m, tps_s = mean_std(tps_vals)
         cstx_m, cstx_s = mean_std(cstx_vals)
         lat_m, lat_s = mean_std(lat_vals)
         wcstx_m, wcstx_s = mean_std(wcstx_vals)
+        migration_m, migration_s = mean_std(migration_vals)
+        wait_m, wait_s = mean_std(wait_vals)
 
         summary.append({
             "condition": condition,
@@ -184,6 +224,8 @@ def summarise(groups: dict[str, list[dict]]) -> list[dict]:
             "final_cstx": format_ms(cstx_m, cstx_s),
             "final_latency_ms": format_ms(lat_m, lat_s),
             "workload_weighted_cstx": format_ms(wcstx_m, wcstx_s),
+            "applied_migrations": format_ms(migration_m, migration_s),
+            "boundary_wait_seconds": format_ms(wait_m, wait_s),
             # raw for CSV
             "final_tps_mean": tps_m,
             "final_tps_std": tps_s,
@@ -194,7 +236,11 @@ def summarise(groups: dict[str, list[dict]]) -> list[dict]:
 
 
 def print_table(summary: list[dict]) -> None:
-    cols = ["condition", "n_runs", "seeds", "final_tps", "final_cstx", "workload_weighted_cstx", "final_latency_ms"]
+    cols = [
+        "condition", "n_runs", "seeds", "final_tps", "final_cstx",
+        "workload_weighted_cstx", "final_latency_ms",
+        "applied_migrations", "boundary_wait_seconds",
+    ]
     widths = {c: max(len(c), max((len(str(r[c])) for r in summary), default=0)) for c in cols}
     header = " | ".join(c.ljust(widths[c]) for c in cols)
     sep = "-+-".join("-" * widths[c] for c in cols)
@@ -210,7 +256,8 @@ def write_csv(summary: list[dict], path: Path) -> None:
     fields = ["condition", "n_runs", "seeds",
               "final_tps_mean", "final_tps_std",
               "final_cstx_mean", "final_cstx_std",
-              "workload_weighted_cstx", "final_latency_ms"]
+              "workload_weighted_cstx", "final_latency_ms",
+              "applied_migrations", "boundary_wait_seconds"]
     with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
@@ -219,8 +266,11 @@ def write_csv(summary: list[dict], path: Path) -> None:
 
 
 def write_markdown(summary: list[dict], path: Path) -> None:
-    cols = ["condition", "n_runs", "seeds", "final_tps", "final_cstx",
-            "workload_weighted_cstx", "final_latency_ms"]
+    cols = [
+        "condition", "n_runs", "seeds", "final_tps", "final_cstx",
+        "workload_weighted_cstx", "final_latency_ms",
+        "applied_migrations", "boundary_wait_seconds",
+    ]
     lines = []
     lines.append("# AERO-Plus Experiment Summary\n")
     lines.append("| " + " | ".join(cols) + " |")
@@ -235,7 +285,9 @@ def write_markdown(summary: list[dict], path: Path) -> None:
 def main():
     parser = argparse.ArgumentParser(description="Aggregate AERO-Plus experiment results")
     parser.add_argument("--condition", action="append", dest="conditions",
-                        help="Filter by reward_mode substring (repeatable); default: all")
+                        help="Filter by grouped condition name (repeatable); default: all")
+    parser.add_argument("--profile", action="append", dest="profiles",
+                        help="Include only runs with this experiment_profile (repeatable)")
     parser.add_argument("--runs", nargs="+", dest="run_names",
                         help="Explicit run directory names (relative to results/AERO/)")
     args = parser.parse_args()
@@ -247,6 +299,13 @@ def main():
 
     print(f"Scanning {len(run_dirs)} run director{'y' if len(run_dirs)==1 else 'ies'}…")
     rows = collect_runs(run_dirs)
+
+    if args.profiles:
+        wanted_profiles = {profile.lower() for profile in args.profiles}
+        rows = [
+            row for row in rows
+            if str(row["experiment_profile"]).lower() in wanted_profiles
+        ]
 
     if not rows:
         print("No valid runs found.")
@@ -267,8 +326,11 @@ def main():
 
     out_csv = RESULTS_DIR / "experiment_summary.csv"
     out_md = RESULTS_DIR / "experiment_summary.md"
-    write_csv(summary, out_csv)
-    write_markdown(summary, out_md)
+    try:
+        write_csv(summary, out_csv)
+        write_markdown(summary, out_md)
+    except PermissionError as exc:
+        print(f"Could not overwrite an open summary file: {exc}")
 
 
 if __name__ == "__main__":

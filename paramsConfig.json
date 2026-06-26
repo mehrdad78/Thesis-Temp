@@ -7,11 +7,11 @@
   "BlocksizeInBytes": 1500000,
   "UseBlocksizeInBytes": 0,
   "InjectSpeed": 800,
-  "TotalDataSize": 300000,
+  "TotalDataSize": 1000000,
   "TxBatchSize": 12000,
   "BrokerNum": 10,
   "RelayWithMerkleProof": 0,
-  "DatasetFile": "./2000000to2999999_BlockTransaction_part6.csv",
+  "DatasetFile": "./2000000to2999999_BlockTransaction_part4.csv",
   "ReconfigTimeGap": 10,
   "Delay": -1,
   "JitterRange": -1,
@@ -22,5 +22,7 @@
   "AEROTopKPrefixes": 16,
   "AEROMigrationCooldown": 10,
   "AEROReversalCooldown": 24,
-  "AEROMaxPendingMigrations": 4
+  "AEROMaxPendingMigrations": 2,
+  "AEROMinMigrationGainFraction": 0.005,
+  "AEROFastDrainEnabled": 1
 }

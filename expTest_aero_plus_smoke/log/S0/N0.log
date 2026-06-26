@@ -1,0 +1,1836 @@
+S0N0: 2026/06/12 03:33:11 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 381 
+S0N0: 2026/06/12 03:33:12 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 468 
+S0N0: 2026/06/12 03:33:13 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 498 
+S0N0: 2026/06/12 03:33:14 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 420 
+S0N0: 2026/06/12 03:33:15 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 384 
+S0N0: 2026/06/12 03:33:16 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 159 
+S0N0: 2026/06/12 03:33:17 messageHandle.go:19: S0N0 PBFT propose loop ready; timeout clock reset
+S0N0: 2026/06/12 03:33:17 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 64 
+S0N0: 2026/06/12 03:33:17 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 1
+S0N0: 2026/06/12 03:33:17 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:17 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 1
+S0N0: 2026/06/12 03:33:17 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:18 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222598302...
+S0N0: 2026/06/12 03:33:18 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:18 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:18 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:18 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:18 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:18 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:18 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:18 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:18 pbftInside_module.go:59: S0N0 : adding the block 1...now height = 0 
+S0N0: 2026/06/12 03:33:18 pbftInside_module.go:61: S0N0 : added the block 1... 
+S0N0: 2026/06/12 03:33:18 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 1 
+S0N0: 2026/06/12 03:33:18 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:18 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:18 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:18 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:18 messageHandle.go:272: S0N0: this round of pbft 1 is end 
+S0N0: 2026/06/12 03:33:18 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 1
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 68 
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 2
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 2
+S0N0: 2026/06/12 03:33:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:19 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222599303...
+S0N0: 2026/06/12 03:33:19 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:19 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:19 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:19 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:19 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:19 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:19 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:19 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:19 pbftInside_module.go:59: S0N0 : adding the block 2...now height = 1 
+S0N0: 2026/06/12 03:33:19 pbftInside_module.go:61: S0N0 : added the block 2... 
+S0N0: 2026/06/12 03:33:19 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 2 
+S0N0: 2026/06/12 03:33:19 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:19 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 2
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:19 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:19 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 16 
+S0N0: 2026/06/12 03:33:19 messageHandle.go:272: S0N0: this round of pbft 2 is end 
+S0N0: 2026/06/12 03:33:19 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 3
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 3
+S0N0: 2026/06/12 03:33:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:20 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222600303...
+S0N0: 2026/06/12 03:33:20 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:20 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:20 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:20 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:20 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:20 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:20 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:20 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:20 pbftInside_module.go:59: S0N0 : adding the block 3...now height = 2 
+S0N0: 2026/06/12 03:33:20 pbftInside_module.go:61: S0N0 : added the block 3... 
+S0N0: 2026/06/12 03:33:20 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 3 
+S0N0: 2026/06/12 03:33:20 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:20 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:20 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:20 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:20 messageHandle.go:272: S0N0: this round of pbft 3 is end 
+S0N0: 2026/06/12 03:33:20 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 3
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 70 
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 4
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 4
+S0N0: 2026/06/12 03:33:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:21 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222601303...
+S0N0: 2026/06/12 03:33:21 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:21 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:21 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:21 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:21 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:21 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:21 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:21 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:21 pbftInside_module.go:59: S0N0 : adding the block 4...now height = 3 
+S0N0: 2026/06/12 03:33:21 pbftInside_module.go:61: S0N0 : added the block 4... 
+S0N0: 2026/06/12 03:33:21 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 4 
+S0N0: 2026/06/12 03:33:21 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:21 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:21 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:21 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:21 messageHandle.go:272: S0N0: this round of pbft 4 is end 
+S0N0: 2026/06/12 03:33:21 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 4
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 559 
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 5
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 5
+S0N0: 2026/06/12 03:33:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:22 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222602303...
+S0N0: 2026/06/12 03:33:22 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:22 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:22 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:22 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:22 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:22 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:22 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:22 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:22 pbftInside_module.go:59: S0N0 : adding the block 5...now height = 4 
+S0N0: 2026/06/12 03:33:22 pbftInside_module.go:61: S0N0 : added the block 5... 
+S0N0: 2026/06/12 03:33:22 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 5 
+S0N0: 2026/06/12 03:33:22 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:22 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 268 
+S0N0: 2026/06/12 03:33:22 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:22 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:22 messageHandle.go:272: S0N0: this round of pbft 5 is end 
+S0N0: 2026/06/12 03:33:22 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 5
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 6
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 6
+S0N0: 2026/06/12 03:33:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:23 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222603304...
+S0N0: 2026/06/12 03:33:23 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:23 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:23 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:23 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:23 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:23 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:23 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:23 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:23 pbftInside_module.go:59: S0N0 : adding the block 6...now height = 5 
+S0N0: 2026/06/12 03:33:23 pbftInside_module.go:61: S0N0 : added the block 6... 
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 6
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:23 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 6 
+S0N0: 2026/06/12 03:33:23 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:23 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:23 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:23 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:23 messageHandle.go:272: S0N0: this round of pbft 6 is end 
+S0N0: 2026/06/12 03:33:23 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 131 
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 7
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 7
+S0N0: 2026/06/12 03:33:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:24 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222604304...
+S0N0: 2026/06/12 03:33:24 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:24 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:24 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:24 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:24 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:24 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:24 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:24 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:24 pbftInside_module.go:59: S0N0 : adding the block 7...now height = 6 
+S0N0: 2026/06/12 03:33:24 pbftInside_module.go:61: S0N0 : added the block 7... 
+S0N0: 2026/06/12 03:33:24 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 7 
+S0N0: 2026/06/12 03:33:24 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:24 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:24 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:24 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:24 messageHandle.go:272: S0N0: this round of pbft 7 is end 
+S0N0: 2026/06/12 03:33:24 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:24 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 7
+S0N0: 2026/06/12 03:33:24 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:24 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 90 
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 8
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 8
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:25 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222605305...
+S0N0: 2026/06/12 03:33:25 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:25 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:25 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:25 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:25 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:25 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:25 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:25 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:25 pbftInside_module.go:59: S0N0 : adding the block 8...now height = 7 
+S0N0: 2026/06/12 03:33:25 pbftInside_module.go:61: S0N0 : added the block 8... 
+S0N0: 2026/06/12 03:33:25 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 8 
+S0N0: 2026/06/12 03:33:25 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:25 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 8
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:25 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:25 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:25 messageHandle.go:272: S0N0: this round of pbft 8 is end 
+S0N0: 2026/06/12 03:33:25 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:25 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 102 
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 9
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 9
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:26 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222606305...
+S0N0: 2026/06/12 03:33:26 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:26 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:26 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:26 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:26 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:26 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:26 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:26 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:26 pbftInside_module.go:59: S0N0 : adding the block 9...now height = 8 
+S0N0: 2026/06/12 03:33:26 pbftInside_module.go:61: S0N0 : added the block 9... 
+S0N0: 2026/06/12 03:33:26 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 9 
+S0N0: 2026/06/12 03:33:26 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:26 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:26 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 9
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:26 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:26 messageHandle.go:272: S0N0: this round of pbft 9 is end 
+S0N0: 2026/06/12 03:33:26 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 10
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 10
+S0N0: 2026/06/12 03:33:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:27 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222607305...
+S0N0: 2026/06/12 03:33:27 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:27 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:27 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:27 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:27 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:27 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:27 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:27 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:27 pbftInside_module.go:59: S0N0 : adding the block 10...now height = 9 
+S0N0: 2026/06/12 03:33:27 pbftInside_module.go:61: S0N0 : added the block 10... 
+S0N0: 2026/06/12 03:33:27 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 10 
+S0N0: 2026/06/12 03:33:27 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:27 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:27 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:27 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:27 messageHandle.go:272: S0N0: this round of pbft 10 is end 
+S0N0: 2026/06/12 03:33:27 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 10
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 11
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 11
+S0N0: 2026/06/12 03:33:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:28 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222608306...
+S0N0: 2026/06/12 03:33:28 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:28 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:28 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:28 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:28 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:28 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:28 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:28 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:28 pbftInside_module.go:59: S0N0 : adding the block 11...now height = 10 
+S0N0: 2026/06/12 03:33:28 pbftInside_module.go:61: S0N0 : added the block 11... 
+S0N0: 2026/06/12 03:33:28 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 11 
+S0N0: 2026/06/12 03:33:28 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:28 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:28 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:28 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:28 messageHandle.go:272: S0N0: this round of pbft 11 is end 
+S0N0: 2026/06/12 03:33:28 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 11
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 12
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 12
+S0N0: 2026/06/12 03:33:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:29 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222609306...
+S0N0: 2026/06/12 03:33:29 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:29 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:29 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:29 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:29 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:29 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:29 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:29 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:29 pbftInside_module.go:59: S0N0 : adding the block 12...now height = 11 
+S0N0: 2026/06/12 03:33:29 pbftInside_module.go:61: S0N0 : added the block 12... 
+S0N0: 2026/06/12 03:33:29 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 12 
+S0N0: 2026/06/12 03:33:29 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:29 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:29 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:29 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:29 messageHandle.go:272: S0N0: this round of pbft 12 is end 
+S0N0: 2026/06/12 03:33:29 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:29 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 12
+S0N0: 2026/06/12 03:33:29 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:30 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222610311...
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 13
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:30 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:30 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:30 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:30 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:30 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:30 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:30 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:30 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:30 pbftInside_module.go:59: S0N0 : adding the block 13...now height = 12 
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 13
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:30 pbftInside_module.go:61: S0N0 : added the block 13... 
+S0N0: 2026/06/12 03:33:30 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 13 
+S0N0: 2026/06/12 03:33:30 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:30 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:30 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:30 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:30 messageHandle.go:272: S0N0: this round of pbft 13 is end 
+S0N0: 2026/06/12 03:33:30 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 13
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 14
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 14
+S0N0: 2026/06/12 03:33:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:31 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222611309...
+S0N0: 2026/06/12 03:33:31 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:31 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:31 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:31 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:31 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:31 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:31 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:31 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:31 pbftInside_module.go:59: S0N0 : adding the block 14...now height = 13 
+S0N0: 2026/06/12 03:33:31 pbftInside_module.go:61: S0N0 : added the block 14... 
+S0N0: 2026/06/12 03:33:31 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 14 
+S0N0: 2026/06/12 03:33:31 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:31 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 14
+S0N0: 2026/06/12 03:33:31 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:31 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:31 messageHandle.go:272: S0N0: this round of pbft 14 is end 
+S0N0: 2026/06/12 03:33:31 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 15
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 15
+S0N0: 2026/06/12 03:33:31 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:32 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222612309...
+S0N0: 2026/06/12 03:33:32 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:32 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:32 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:32 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:32 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:32 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:32 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:32 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:32 pbftInside_module.go:59: S0N0 : adding the block 15...now height = 14 
+S0N0: 2026/06/12 03:33:32 pbftInside_module.go:61: S0N0 : added the block 15... 
+S0N0: 2026/06/12 03:33:32 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 15 
+S0N0: 2026/06/12 03:33:32 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:32 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:32 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:32 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:32 messageHandle.go:272: S0N0: this round of pbft 15 is end 
+S0N0: 2026/06/12 03:33:32 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 15
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 16
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 16
+S0N0: 2026/06/12 03:33:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:33 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222613309...
+S0N0: 2026/06/12 03:33:33 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:33 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:33 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:33 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:33 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:33 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:33 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:33 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:33 pbftInside_module.go:59: S0N0 : adding the block 16...now height = 15 
+S0N0: 2026/06/12 03:33:33 pbftInside_module.go:61: S0N0 : added the block 16... 
+S0N0: 2026/06/12 03:33:33 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 16 
+S0N0: 2026/06/12 03:33:33 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:33 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 16
+S0N0: 2026/06/12 03:33:33 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:33 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:33 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:33 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:33 messageHandle.go:272: S0N0: this round of pbft 16 is end 
+S0N0: 2026/06/12 03:33:33 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 17
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 17
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:34 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222614310...
+S0N0: 2026/06/12 03:33:34 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:34 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:34 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:34 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:34 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:34 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:34 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:34 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:34 pbftInside_module.go:59: S0N0 : adding the block 17...now height = 16 
+S0N0: 2026/06/12 03:33:34 pbftInside_module.go:61: S0N0 : added the block 17... 
+S0N0: 2026/06/12 03:33:34 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 17 
+S0N0: 2026/06/12 03:33:34 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:34 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:34 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 17
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:34 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:34 messageHandle.go:272: S0N0: this round of pbft 17 is end 
+S0N0: 2026/06/12 03:33:34 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 18
+S0N0: 2026/06/12 03:33:34 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 18
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:35 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222615310...
+S0N0: 2026/06/12 03:33:35 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:35 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:35 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:35 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:35 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:35 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:35 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:35 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:35 pbftInside_module.go:59: S0N0 : adding the block 18...now height = 17 
+S0N0: 2026/06/12 03:33:35 pbftInside_module.go:61: S0N0 : added the block 18... 
+S0N0: 2026/06/12 03:33:35 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 18 
+S0N0: 2026/06/12 03:33:35 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:35 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:35 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:35 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:35 messageHandle.go:272: S0N0: this round of pbft 18 is end 
+S0N0: 2026/06/12 03:33:35 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 18
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 19
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 19
+S0N0: 2026/06/12 03:33:35 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:36 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222616310...
+S0N0: 2026/06/12 03:33:36 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:36 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:36 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:36 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:36 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:36 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:36 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:36 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:36 pbftInside_module.go:59: S0N0 : adding the block 19...now height = 18 
+S0N0: 2026/06/12 03:33:36 pbftInside_module.go:61: S0N0 : added the block 19... 
+S0N0: 2026/06/12 03:33:36 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 19 
+S0N0: 2026/06/12 03:33:36 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:36 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:36 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:36 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:36 messageHandle.go:272: S0N0: this round of pbft 19 is end 
+S0N0: 2026/06/12 03:33:36 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 19
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 20
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 20
+S0N0: 2026/06/12 03:33:36 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:37 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222617311...
+S0N0: 2026/06/12 03:33:37 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:37 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:37 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:37 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:37 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:37 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:37 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:37 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:37 pbftInside_module.go:59: S0N0 : adding the block 20...now height = 19 
+S0N0: 2026/06/12 03:33:37 pbftInside_module.go:61: S0N0 : added the block 20... 
+S0N0: 2026/06/12 03:33:37 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 20 
+S0N0: 2026/06/12 03:33:37 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:37 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:37 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:37 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 20
+S0N0: 2026/06/12 03:33:37 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:37 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:37 messageHandle.go:272: S0N0: this round of pbft 20 is end 
+S0N0: 2026/06/12 03:33:37 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:37 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 21
+S0N0: 2026/06/12 03:33:37 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 21
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:38 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222618311...
+S0N0: 2026/06/12 03:33:38 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:38 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:38 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:38 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:38 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:38 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:38 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:38 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:38 pbftInside_module.go:59: S0N0 : adding the block 21...now height = 20 
+S0N0: 2026/06/12 03:33:38 pbftInside_module.go:61: S0N0 : added the block 21... 
+S0N0: 2026/06/12 03:33:38 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 21 
+S0N0: 2026/06/12 03:33:38 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:38 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:38 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:38 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:38 messageHandle.go:272: S0N0: this round of pbft 21 is end 
+S0N0: 2026/06/12 03:33:38 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 21
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 22
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 22
+S0N0: 2026/06/12 03:33:38 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:39 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222619312...
+S0N0: 2026/06/12 03:33:39 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:39 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:39 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:39 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:39 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:39 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:39 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:39 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:39 pbftInside_module.go:59: S0N0 : adding the block 22...now height = 21 
+S0N0: 2026/06/12 03:33:39 pbftInside_module.go:61: S0N0 : added the block 22... 
+S0N0: 2026/06/12 03:33:39 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 22 
+S0N0: 2026/06/12 03:33:39 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:39 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:39 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:39 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:39 messageHandle.go:272: S0N0: this round of pbft 22 is end 
+S0N0: 2026/06/12 03:33:39 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 22
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 23
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 23
+S0N0: 2026/06/12 03:33:39 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:40 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222620312...
+S0N0: 2026/06/12 03:33:40 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:40 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:40 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:40 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:40 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:40 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:40 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:40 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:40 pbftInside_module.go:59: S0N0 : adding the block 23...now height = 22 
+S0N0: 2026/06/12 03:33:40 pbftInside_module.go:61: S0N0 : added the block 23... 
+S0N0: 2026/06/12 03:33:40 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 23 
+S0N0: 2026/06/12 03:33:40 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:40 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:40 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 23
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:40 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:40 messageHandle.go:272: S0N0: this round of pbft 23 is end 
+S0N0: 2026/06/12 03:33:40 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 24
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 24
+S0N0: 2026/06/12 03:33:40 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:41 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222621313...
+S0N0: 2026/06/12 03:33:41 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:41 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:41 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:41 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:41 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:41 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:41 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:41 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:41 pbftInside_module.go:59: S0N0 : adding the block 24...now height = 23 
+S0N0: 2026/06/12 03:33:41 pbftInside_module.go:61: S0N0 : added the block 24... 
+S0N0: 2026/06/12 03:33:41 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 24 
+S0N0: 2026/06/12 03:33:41 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:41 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:41 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 24
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:41 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:41 messageHandle.go:272: S0N0: this round of pbft 24 is end 
+S0N0: 2026/06/12 03:33:41 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 25
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 25
+S0N0: 2026/06/12 03:33:41 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:42 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222622313...
+S0N0: 2026/06/12 03:33:42 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:42 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:42 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:42 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:42 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:42 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:42 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:42 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:42 pbftInside_module.go:59: S0N0 : adding the block 25...now height = 24 
+S0N0: 2026/06/12 03:33:42 pbftInside_module.go:61: S0N0 : added the block 25... 
+S0N0: 2026/06/12 03:33:42 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 25 
+S0N0: 2026/06/12 03:33:42 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:42 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:42 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:42 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:42 messageHandle.go:272: S0N0: this round of pbft 25 is end 
+S0N0: 2026/06/12 03:33:42 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 25
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 26
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 26
+S0N0: 2026/06/12 03:33:42 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:43 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222623314...
+S0N0: 2026/06/12 03:33:43 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:43 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:43 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:43 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:43 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:43 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:43 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:43 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:43 pbftInside_module.go:59: S0N0 : adding the block 26...now height = 25 
+S0N0: 2026/06/12 03:33:43 pbftInside_module.go:61: S0N0 : added the block 26... 
+S0N0: 2026/06/12 03:33:43 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 26 
+S0N0: 2026/06/12 03:33:43 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:43 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:43 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:43 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:43 messageHandle.go:272: S0N0: this round of pbft 26 is end 
+S0N0: 2026/06/12 03:33:43 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 26
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 27
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 27
+S0N0: 2026/06/12 03:33:43 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:44 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222624314...
+S0N0: 2026/06/12 03:33:44 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:44 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:44 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:44 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:44 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:44 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:44 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:44 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:44 pbftInside_module.go:59: S0N0 : adding the block 27...now height = 26 
+S0N0: 2026/06/12 03:33:44 pbftInside_module.go:61: S0N0 : added the block 27... 
+S0N0: 2026/06/12 03:33:44 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 27 
+S0N0: 2026/06/12 03:33:44 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:44 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:44 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:44 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:44 messageHandle.go:272: S0N0: this round of pbft 27 is end 
+S0N0: 2026/06/12 03:33:44 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:44 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 27
+S0N0: 2026/06/12 03:33:44 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 28
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 28
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:45 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222625315...
+S0N0: 2026/06/12 03:33:45 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:45 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:45 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:45 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:45 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:45 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:45 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:45 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:45 pbftInside_module.go:59: S0N0 : adding the block 28...now height = 27 
+S0N0: 2026/06/12 03:33:45 pbftInside_module.go:61: S0N0 : added the block 28... 
+S0N0: 2026/06/12 03:33:45 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 28 
+S0N0: 2026/06/12 03:33:45 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:45 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:45 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:45 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:45 messageHandle.go:272: S0N0: this round of pbft 28 is end 
+S0N0: 2026/06/12 03:33:45 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 28
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 29
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 29
+S0N0: 2026/06/12 03:33:45 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:46 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222626316...
+S0N0: 2026/06/12 03:33:46 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:46 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:46 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:46 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:46 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:46 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:46 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:46 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:46 pbftInside_module.go:59: S0N0 : adding the block 29...now height = 28 
+S0N0: 2026/06/12 03:33:46 pbftInside_module.go:61: S0N0 : added the block 29... 
+S0N0: 2026/06/12 03:33:46 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 29 
+S0N0: 2026/06/12 03:33:46 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:46 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:46 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 29
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:46 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:46 messageHandle.go:272: S0N0: this round of pbft 29 is end 
+S0N0: 2026/06/12 03:33:46 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 30
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 30
+S0N0: 2026/06/12 03:33:46 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:47 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222627316...
+S0N0: 2026/06/12 03:33:47 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:47 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:47 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:47 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:47 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:47 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:47 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:47 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:47 pbftInside_module.go:59: S0N0 : adding the block 30...now height = 29 
+S0N0: 2026/06/12 03:33:47 pbftInside_module.go:61: S0N0 : added the block 30... 
+S0N0: 2026/06/12 03:33:47 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 30 
+S0N0: 2026/06/12 03:33:47 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:47 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:47 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:47 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:47 messageHandle.go:272: S0N0: this round of pbft 30 is end 
+S0N0: 2026/06/12 03:33:47 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 30
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 31
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 31
+S0N0: 2026/06/12 03:33:47 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:48 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222628317...
+S0N0: 2026/06/12 03:33:48 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:48 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:48 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:48 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:48 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:48 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:48 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:48 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:48 pbftInside_module.go:59: S0N0 : adding the block 31...now height = 30 
+S0N0: 2026/06/12 03:33:48 pbftInside_module.go:61: S0N0 : added the block 31... 
+S0N0: 2026/06/12 03:33:48 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 31 
+S0N0: 2026/06/12 03:33:48 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:48 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:48 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:48 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:48 messageHandle.go:272: S0N0: this round of pbft 31 is end 
+S0N0: 2026/06/12 03:33:48 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 31
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 32
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 32
+S0N0: 2026/06/12 03:33:48 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:49 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222629318...
+S0N0: 2026/06/12 03:33:49 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:49 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:49 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:49 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:49 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:49 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:49 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:49 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:49 pbftInside_module.go:59: S0N0 : adding the block 32...now height = 31 
+S0N0: 2026/06/12 03:33:49 pbftInside_module.go:61: S0N0 : added the block 32... 
+S0N0: 2026/06/12 03:33:49 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 32 
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 32
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:49 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:49 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:49 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:49 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:49 messageHandle.go:272: S0N0: this round of pbft 32 is end 
+S0N0: 2026/06/12 03:33:49 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 33
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 33
+S0N0: 2026/06/12 03:33:49 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:50 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222630318...
+S0N0: 2026/06/12 03:33:50 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:50 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:50 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:50 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:50 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:50 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:50 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:50 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:50 pbftInside_module.go:59: S0N0 : adding the block 33...now height = 32 
+S0N0: 2026/06/12 03:33:50 pbftInside_module.go:61: S0N0 : added the block 33... 
+S0N0: 2026/06/12 03:33:50 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 33 
+S0N0: 2026/06/12 03:33:50 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:50 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:50 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:50 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:50 messageHandle.go:272: S0N0: this round of pbft 33 is end 
+S0N0: 2026/06/12 03:33:50 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 33
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 34
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 34
+S0N0: 2026/06/12 03:33:50 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:51 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222631319...
+S0N0: 2026/06/12 03:33:51 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:51 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:51 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:51 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:51 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:51 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:51 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:51 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:51 pbftInside_module.go:59: S0N0 : adding the block 34...now height = 33 
+S0N0: 2026/06/12 03:33:51 pbftInside_module.go:61: S0N0 : added the block 34... 
+S0N0: 2026/06/12 03:33:51 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 34 
+S0N0: 2026/06/12 03:33:51 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:51 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:51 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 34
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:51 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:51 messageHandle.go:272: S0N0: this round of pbft 34 is end 
+S0N0: 2026/06/12 03:33:51 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 35
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 35
+S0N0: 2026/06/12 03:33:51 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:52 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222632319...
+S0N0: 2026/06/12 03:33:52 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:52 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:52 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:52 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:52 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:52 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:52 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:52 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:52 pbftInside_module.go:59: S0N0 : adding the block 35...now height = 34 
+S0N0: 2026/06/12 03:33:52 pbftInside_module.go:61: S0N0 : added the block 35... 
+S0N0: 2026/06/12 03:33:52 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 35 
+S0N0: 2026/06/12 03:33:52 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:52 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:52 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:52 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 35
+S0N0: 2026/06/12 03:33:52 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:52 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:52 messageHandle.go:272: S0N0: this round of pbft 35 is end 
+S0N0: 2026/06/12 03:33:52 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:52 aero_migration.go:17: S0N0 : applied 16 AERO migration prefix mappings
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 93 
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 36
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 36
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:53 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222633320...
+S0N0: 2026/06/12 03:33:53 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:53 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:53 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:53 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:53 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:53 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:53 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:53 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:53 pbftInside_module.go:59: S0N0 : adding the block 36...now height = 35 
+S0N0: 2026/06/12 03:33:53 pbftInside_module.go:61: S0N0 : added the block 36... 
+S0N0: 2026/06/12 03:33:53 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 36 
+S0N0: 2026/06/12 03:33:53 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:53 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:53 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:53 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:53 messageHandle.go:272: S0N0: this round of pbft 36 is end 
+S0N0: 2026/06/12 03:33:53 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 36
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 37
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 37
+S0N0: 2026/06/12 03:33:53 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 112 
+S0N0: 2026/06/12 03:33:54 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222634320...
+S0N0: 2026/06/12 03:33:54 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:54 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:54 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:54 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:54 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:54 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:54 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:54 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:54 pbftInside_module.go:59: S0N0 : adding the block 37...now height = 36 
+S0N0: 2026/06/12 03:33:54 pbftInside_module.go:61: S0N0 : added the block 37... 
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 37
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:54 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 37 
+S0N0: 2026/06/12 03:33:54 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:54 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:54 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:54 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:54 messageHandle.go:272: S0N0: this round of pbft 37 is end 
+S0N0: 2026/06/12 03:33:54 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 38
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 38
+S0N0: 2026/06/12 03:33:54 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 116 
+S0N0: 2026/06/12 03:33:55 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222635321...
+S0N0: 2026/06/12 03:33:55 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:55 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:55 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:55 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:55 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:55 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:55 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:55 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:55 pbftInside_module.go:59: S0N0 : adding the block 38...now height = 37 
+S0N0: 2026/06/12 03:33:55 pbftInside_module.go:61: S0N0 : added the block 38... 
+S0N0: 2026/06/12 03:33:55 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 38 
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 38
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:55 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:55 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:55 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:55 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:55 messageHandle.go:272: S0N0: this round of pbft 38 is end 
+S0N0: 2026/06/12 03:33:55 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 39
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 39
+S0N0: 2026/06/12 03:33:55 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:56 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 159 
+S0N0: 2026/06/12 03:33:56 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222636321...
+S0N0: 2026/06/12 03:33:56 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:56 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:56 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:56 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:56 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:56 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:56 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:56 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:56 pbftInside_module.go:59: S0N0 : adding the block 39...now height = 38 
+S0N0: 2026/06/12 03:33:56 pbftInside_module.go:61: S0N0 : added the block 39... 
+S0N0: 2026/06/12 03:33:56 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 39 
+S0N0: 2026/06/12 03:33:56 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:56 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:56 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:56 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 39
+S0N0: 2026/06/12 03:33:56 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:56 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:56 messageHandle.go:272: S0N0: this round of pbft 39 is end 
+S0N0: 2026/06/12 03:33:56 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 40
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 40
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 64 
+S0N0: 2026/06/12 03:33:57 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222637321...
+S0N0: 2026/06/12 03:33:57 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:57 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:57 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:57 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:57 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:57 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:57 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:57 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:57 pbftInside_module.go:59: S0N0 : adding the block 40...now height = 39 
+S0N0: 2026/06/12 03:33:57 pbftInside_module.go:61: S0N0 : added the block 40... 
+S0N0: 2026/06/12 03:33:57 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 40 
+S0N0: 2026/06/12 03:33:57 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:57 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:57 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:57 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:57 messageHandle.go:272: S0N0: this round of pbft 40 is end 
+S0N0: 2026/06/12 03:33:57 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 40
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 41
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 41
+S0N0: 2026/06/12 03:33:57 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 111 
+S0N0: 2026/06/12 03:33:58 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222638322...
+S0N0: 2026/06/12 03:33:58 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:58 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:58 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:58 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:58 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:58 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:58 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:58 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:58 pbftInside_module.go:59: S0N0 : adding the block 41...now height = 40 
+S0N0: 2026/06/12 03:33:58 pbftInside_module.go:61: S0N0 : added the block 41... 
+S0N0: 2026/06/12 03:33:58 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 41 
+S0N0: 2026/06/12 03:33:58 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:58 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:58 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:58 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:58 messageHandle.go:272: S0N0: this round of pbft 41 is end 
+S0N0: 2026/06/12 03:33:58 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 41
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 42
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 42
+S0N0: 2026/06/12 03:33:58 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 192 
+S0N0: 2026/06/12 03:33:59 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222639322...
+S0N0: 2026/06/12 03:33:59 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:33:59 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:33:59 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:33:59 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:33:59 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:33:59 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:33:59 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:33:59 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:33:59 pbftInside_module.go:59: S0N0 : adding the block 42...now height = 41 
+S0N0: 2026/06/12 03:33:59 pbftInside_module.go:61: S0N0 : added the block 42... 
+S0N0: 2026/06/12 03:33:59 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 42 
+S0N0: 2026/06/12 03:33:59 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:33:59 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:33:59 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:33:59 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:33:59 messageHandle.go:272: S0N0: this round of pbft 42 is end 
+S0N0: 2026/06/12 03:33:59 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 42
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 43
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 43
+S0N0: 2026/06/12 03:33:59 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 142 
+S0N0: 2026/06/12 03:34:00 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222640323...
+S0N0: 2026/06/12 03:34:00 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:00 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:00 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:00 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:00 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:00 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:00 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:00 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:00 pbftInside_module.go:59: S0N0 : adding the block 43...now height = 42 
+S0N0: 2026/06/12 03:34:00 pbftInside_module.go:61: S0N0 : added the block 43... 
+S0N0: 2026/06/12 03:34:00 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 43 
+S0N0: 2026/06/12 03:34:00 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:00 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:00 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:00 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:00 messageHandle.go:272: S0N0: this round of pbft 43 is end 
+S0N0: 2026/06/12 03:34:00 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 43
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 44
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 44
+S0N0: 2026/06/12 03:34:00 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:01 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 142 
+S0N0: 2026/06/12 03:34:01 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222641323...
+S0N0: 2026/06/12 03:34:01 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:01 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:01 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:01 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:01 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:01 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:01 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:01 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:01 pbftInside_module.go:59: S0N0 : adding the block 44...now height = 43 
+S0N0: 2026/06/12 03:34:01 pbftInside_module.go:61: S0N0 : added the block 44... 
+S0N0: 2026/06/12 03:34:01 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 44 
+S0N0: 2026/06/12 03:34:01 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:01 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:01 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:01 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:01 messageHandle.go:272: S0N0: this round of pbft 44 is end 
+S0N0: 2026/06/12 03:34:01 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:01 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 44
+S0N0: 2026/06/12 03:34:01 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 45
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 45
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 105 
+S0N0: 2026/06/12 03:34:02 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222642323...
+S0N0: 2026/06/12 03:34:02 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:02 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:02 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:02 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:02 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:02 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:02 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:02 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:02 pbftInside_module.go:59: S0N0 : adding the block 45...now height = 44 
+S0N0: 2026/06/12 03:34:02 pbftInside_module.go:61: S0N0 : added the block 45... 
+S0N0: 2026/06/12 03:34:02 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 45 
+S0N0: 2026/06/12 03:34:02 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:02 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:02 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:02 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:02 messageHandle.go:272: S0N0: this round of pbft 45 is end 
+S0N0: 2026/06/12 03:34:02 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 45
+S0N0: 2026/06/12 03:34:02 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 46
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 46
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 127 
+S0N0: 2026/06/12 03:34:03 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222643324...
+S0N0: 2026/06/12 03:34:03 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:03 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:03 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:03 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:03 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:03 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:03 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:03 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:03 pbftInside_module.go:59: S0N0 : adding the block 46...now height = 45 
+S0N0: 2026/06/12 03:34:03 pbftInside_module.go:61: S0N0 : added the block 46... 
+S0N0: 2026/06/12 03:34:03 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 46 
+S0N0: 2026/06/12 03:34:03 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 46
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:03 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:03 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:03 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:03 messageHandle.go:272: S0N0: this round of pbft 46 is end 
+S0N0: 2026/06/12 03:34:03 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 47
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 47
+S0N0: 2026/06/12 03:34:03 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 148 
+S0N0: 2026/06/12 03:34:04 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222644324...
+S0N0: 2026/06/12 03:34:04 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:04 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:04 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:04 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:04 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:04 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:04 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:04 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:04 pbftInside_module.go:59: S0N0 : adding the block 47...now height = 46 
+S0N0: 2026/06/12 03:34:04 pbftInside_module.go:61: S0N0 : added the block 47... 
+S0N0: 2026/06/12 03:34:04 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 47 
+S0N0: 2026/06/12 03:34:04 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 47
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:04 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:04 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:04 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:04 messageHandle.go:272: S0N0: this round of pbft 47 is end 
+S0N0: 2026/06/12 03:34:04 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 48
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 48
+S0N0: 2026/06/12 03:34:04 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:05 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 218 
+S0N0: 2026/06/12 03:34:05 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222645324...
+S0N0: 2026/06/12 03:34:05 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:05 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:05 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:05 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:05 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:05 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:05 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:05 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:05 pbftInside_module.go:59: S0N0 : adding the block 48...now height = 47 
+S0N0: 2026/06/12 03:34:05 pbftInside_module.go:61: S0N0 : added the block 48... 
+S0N0: 2026/06/12 03:34:05 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 48 
+S0N0: 2026/06/12 03:34:05 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 48
+S0N0: 2026/06/12 03:34:05 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:05 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:05 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:05 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:05 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:05 messageHandle.go:272: S0N0: this round of pbft 48 is end 
+S0N0: 2026/06/12 03:34:05 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 49
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 49
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 183 
+S0N0: 2026/06/12 03:34:06 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222646325...
+S0N0: 2026/06/12 03:34:06 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:06 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:06 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:06 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:06 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:06 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:06 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:06 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:06 pbftInside_module.go:59: S0N0 : adding the block 49...now height = 48 
+S0N0: 2026/06/12 03:34:06 pbftInside_module.go:61: S0N0 : added the block 49... 
+S0N0: 2026/06/12 03:34:06 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 49 
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 49
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:06 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:06 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:06 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:06 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:06 messageHandle.go:272: S0N0: this round of pbft 49 is end 
+S0N0: 2026/06/12 03:34:06 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 50
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 50
+S0N0: 2026/06/12 03:34:06 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:82: S0N0 : has handled injected txs msg, txs: 394 
+S0N0: 2026/06/12 03:34:07 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222647325...
+S0N0: 2026/06/12 03:34:07 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:07 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:07 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:07 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:07 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:07 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:07 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:07 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:07 pbftInside_module.go:59: S0N0 : adding the block 50...now height = 49 
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 50
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:07 pbftInside_module.go:61: S0N0 : added the block 50... 
+S0N0: 2026/06/12 03:34:07 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 50 
+S0N0: 2026/06/12 03:34:07 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:07 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:07 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:07 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:07 messageHandle.go:272: S0N0: this round of pbft 50 is end 
+S0N0: 2026/06/12 03:34:07 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 51
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 51
+S0N0: 2026/06/12 03:34:07 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:08 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222648326...
+S0N0: 2026/06/12 03:34:08 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:08 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:08 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:08 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:08 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:08 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:08 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:08 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:08 pbftInside_module.go:59: S0N0 : adding the block 51...now height = 50 
+S0N0: 2026/06/12 03:34:08 pbftInside_module.go:61: S0N0 : added the block 51... 
+S0N0: 2026/06/12 03:34:08 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 51 
+S0N0: 2026/06/12 03:34:08 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 51
+S0N0: 2026/06/12 03:34:08 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:08 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:08 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:08 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:08 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:08 messageHandle.go:272: S0N0: this round of pbft 51 is end 
+S0N0: 2026/06/12 03:34:08 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 52
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 52
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:09 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222649326...
+S0N0: 2026/06/12 03:34:09 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:09 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:09 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:09 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:09 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:09 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:09 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:09 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:09 pbftInside_module.go:59: S0N0 : adding the block 52...now height = 51 
+S0N0: 2026/06/12 03:34:09 pbftInside_module.go:61: S0N0 : added the block 52... 
+S0N0: 2026/06/12 03:34:09 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 52 
+S0N0: 2026/06/12 03:34:09 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:09 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:09 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:09 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:09 messageHandle.go:272: S0N0: this round of pbft 52 is end 
+S0N0: 2026/06/12 03:34:09 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 52
+S0N0: 2026/06/12 03:34:09 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 53
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 53
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:10 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222650326...
+S0N0: 2026/06/12 03:34:10 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:10 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:10 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:10 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:10 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:10 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:10 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:10 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:10 pbftInside_module.go:59: S0N0 : adding the block 53...now height = 52 
+S0N0: 2026/06/12 03:34:10 pbftInside_module.go:61: S0N0 : added the block 53... 
+S0N0: 2026/06/12 03:34:10 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 53 
+S0N0: 2026/06/12 03:34:10 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:10 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:10 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:10 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:10 messageHandle.go:272: S0N0: this round of pbft 53 is end 
+S0N0: 2026/06/12 03:34:10 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 53
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 54
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 54
+S0N0: 2026/06/12 03:34:10 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:11 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222651326...
+S0N0: 2026/06/12 03:34:11 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:11 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:11 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:11 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:11 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:11 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:11 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:11 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:11 pbftInside_module.go:59: S0N0 : adding the block 54...now height = 53 
+S0N0: 2026/06/12 03:34:11 pbftInside_module.go:61: S0N0 : added the block 54... 
+S0N0: 2026/06/12 03:34:11 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 54 
+S0N0: 2026/06/12 03:34:11 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:11 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:11 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:11 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:11 messageHandle.go:272: S0N0: this round of pbft 54 is end 
+S0N0: 2026/06/12 03:34:11 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 54
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 55
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 55
+S0N0: 2026/06/12 03:34:11 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:12 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222652327...
+S0N0: 2026/06/12 03:34:12 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:12 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:12 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:12 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:12 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:12 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:12 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:12 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:12 pbftInside_module.go:59: S0N0 : adding the block 55...now height = 54 
+S0N0: 2026/06/12 03:34:12 pbftInside_module.go:61: S0N0 : added the block 55... 
+S0N0: 2026/06/12 03:34:12 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 55 
+S0N0: 2026/06/12 03:34:12 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:12 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:12 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:12 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:12 messageHandle.go:272: S0N0: this round of pbft 55 is end 
+S0N0: 2026/06/12 03:34:12 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 55
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 56
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 56
+S0N0: 2026/06/12 03:34:12 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:13 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222653327...
+S0N0: 2026/06/12 03:34:13 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:13 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:13 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:13 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:13 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:13 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:13 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:13 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:13 pbftInside_module.go:59: S0N0 : adding the block 56...now height = 55 
+S0N0: 2026/06/12 03:34:13 pbftInside_module.go:61: S0N0 : added the block 56... 
+S0N0: 2026/06/12 03:34:13 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 56 
+S0N0: 2026/06/12 03:34:13 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:13 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:13 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:13 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:13 messageHandle.go:272: S0N0: this round of pbft 56 is end 
+S0N0: 2026/06/12 03:34:13 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 56
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 57
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 57
+S0N0: 2026/06/12 03:34:13 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:14 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222654327...
+S0N0: 2026/06/12 03:34:14 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:14 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:14 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:14 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:14 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:14 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:14 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:14 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:14 pbftInside_module.go:59: S0N0 : adding the block 57...now height = 56 
+S0N0: 2026/06/12 03:34:14 pbftInside_module.go:61: S0N0 : added the block 57... 
+S0N0: 2026/06/12 03:34:14 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 57 
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 57
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:14 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:14 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:14 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:14 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:14 messageHandle.go:272: S0N0: this round of pbft 57 is end 
+S0N0: 2026/06/12 03:34:14 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 58
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 58
+S0N0: 2026/06/12 03:34:14 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:15 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222655328...
+S0N0: 2026/06/12 03:34:15 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:15 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:15 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:15 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:15 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:15 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:15 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:15 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:15 pbftInside_module.go:59: S0N0 : adding the block 58...now height = 57 
+S0N0: 2026/06/12 03:34:15 pbftInside_module.go:61: S0N0 : added the block 58... 
+S0N0: 2026/06/12 03:34:15 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 58 
+S0N0: 2026/06/12 03:34:15 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:15 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:15 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:15 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:15 messageHandle.go:272: S0N0: this round of pbft 58 is end 
+S0N0: 2026/06/12 03:34:15 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:15 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 58
+S0N0: 2026/06/12 03:34:15 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 59
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 59
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:16 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222656328...
+S0N0: 2026/06/12 03:34:16 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:16 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:16 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:16 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:16 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:16 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:16 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:16 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:16 pbftInside_module.go:59: S0N0 : adding the block 59...now height = 58 
+S0N0: 2026/06/12 03:34:16 pbftInside_module.go:61: S0N0 : added the block 59... 
+S0N0: 2026/06/12 03:34:16 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 59 
+S0N0: 2026/06/12 03:34:16 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:16 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:16 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:16 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:16 messageHandle.go:272: S0N0: this round of pbft 59 is end 
+S0N0: 2026/06/12 03:34:16 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 59
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 60
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 60
+S0N0: 2026/06/12 03:34:16 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:17 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222657328...
+S0N0: 2026/06/12 03:34:17 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:17 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:17 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:17 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:17 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:17 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:17 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:17 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:17 pbftInside_module.go:59: S0N0 : adding the block 60...now height = 59 
+S0N0: 2026/06/12 03:34:17 pbftInside_module.go:61: S0N0 : added the block 60... 
+S0N0: 2026/06/12 03:34:17 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 60 
+S0N0: 2026/06/12 03:34:17 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:17 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:17 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:17 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:17 messageHandle.go:272: S0N0: this round of pbft 60 is end 
+S0N0: 2026/06/12 03:34:17 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:17 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 60
+S0N0: 2026/06/12 03:34:17 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 61
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 61
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:18 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222658329...
+S0N0: 2026/06/12 03:34:18 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:18 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:18 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:18 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:18 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:18 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:18 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:18 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:18 pbftInside_module.go:59: S0N0 : adding the block 61...now height = 60 
+S0N0: 2026/06/12 03:34:18 pbftInside_module.go:61: S0N0 : added the block 61... 
+S0N0: 2026/06/12 03:34:18 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 61 
+S0N0: 2026/06/12 03:34:18 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:18 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:18 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:18 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:18 messageHandle.go:272: S0N0: this round of pbft 61 is end 
+S0N0: 2026/06/12 03:34:18 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 61
+S0N0: 2026/06/12 03:34:18 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 62
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 62
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:19 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222659329...
+S0N0: 2026/06/12 03:34:19 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:19 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:19 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:19 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:19 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:19 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:19 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:19 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:19 pbftInside_module.go:59: S0N0 : adding the block 62...now height = 61 
+S0N0: 2026/06/12 03:34:19 pbftInside_module.go:61: S0N0 : added the block 62... 
+S0N0: 2026/06/12 03:34:19 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 62 
+S0N0: 2026/06/12 03:34:19 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:19 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:19 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:19 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:19 messageHandle.go:272: S0N0: this round of pbft 62 is end 
+S0N0: 2026/06/12 03:34:19 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 62
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 63
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 63
+S0N0: 2026/06/12 03:34:19 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:20 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222660329...
+S0N0: 2026/06/12 03:34:20 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:20 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:20 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:20 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:20 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:20 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:20 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:20 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:20 pbftInside_module.go:59: S0N0 : adding the block 63...now height = 62 
+S0N0: 2026/06/12 03:34:20 pbftInside_module.go:61: S0N0 : added the block 63... 
+S0N0: 2026/06/12 03:34:20 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 63 
+S0N0: 2026/06/12 03:34:20 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:20 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 63
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:20 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:20 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:20 messageHandle.go:272: S0N0: this round of pbft 63 is end 
+S0N0: 2026/06/12 03:34:20 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 64
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 64
+S0N0: 2026/06/12 03:34:20 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:21 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222661330...
+S0N0: 2026/06/12 03:34:21 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:21 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:21 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:21 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:21 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:21 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:21 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:21 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:21 pbftInside_module.go:59: S0N0 : adding the block 64...now height = 63 
+S0N0: 2026/06/12 03:34:21 pbftInside_module.go:61: S0N0 : added the block 64... 
+S0N0: 2026/06/12 03:34:21 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 64 
+S0N0: 2026/06/12 03:34:21 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:21 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:21 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:21 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:21 messageHandle.go:272: S0N0: this round of pbft 64 is end 
+S0N0: 2026/06/12 03:34:21 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 64
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 65
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 65
+S0N0: 2026/06/12 03:34:21 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:22 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222662330...
+S0N0: 2026/06/12 03:34:22 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:22 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:22 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:22 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:22 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:22 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:22 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:22 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:22 pbftInside_module.go:59: S0N0 : adding the block 65...now height = 64 
+S0N0: 2026/06/12 03:34:22 pbftInside_module.go:61: S0N0 : added the block 65... 
+S0N0: 2026/06/12 03:34:22 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 65 
+S0N0: 2026/06/12 03:34:22 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:22 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:22 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 65
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:22 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:22 messageHandle.go:272: S0N0: this round of pbft 65 is end 
+S0N0: 2026/06/12 03:34:22 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 66
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 66
+S0N0: 2026/06/12 03:34:22 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:23 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222663331...
+S0N0: 2026/06/12 03:34:23 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:23 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:23 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:23 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:23 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:23 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:23 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:23 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:23 pbftInside_module.go:59: S0N0 : adding the block 66...now height = 65 
+S0N0: 2026/06/12 03:34:23 pbftInside_module.go:61: S0N0 : added the block 66... 
+S0N0: 2026/06/12 03:34:23 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 66 
+S0N0: 2026/06/12 03:34:23 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 66
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:23 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:23 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:23 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:23 messageHandle.go:272: S0N0: this round of pbft 66 is end 
+S0N0: 2026/06/12 03:34:23 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 67
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 67
+S0N0: 2026/06/12 03:34:23 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:24 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222664331...
+S0N0: 2026/06/12 03:34:24 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:24 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:24 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:24 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:24 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:24 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:24 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:24 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:24 pbftInside_module.go:59: S0N0 : adding the block 67...now height = 66 
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 67
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:24 pbftInside_module.go:61: S0N0 : added the block 67... 
+S0N0: 2026/06/12 03:34:24 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 67 
+S0N0: 2026/06/12 03:34:24 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:24 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:24 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:24 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:24 messageHandle.go:272: S0N0: this round of pbft 67 is end 
+S0N0: 2026/06/12 03:34:24 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 68
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 68
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:24 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:25 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222665331...
+S0N0: 2026/06/12 03:34:25 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:25 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:25 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:25 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:25 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:25 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:25 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:25 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:25 pbftInside_module.go:59: S0N0 : adding the block 68...now height = 67 
+S0N0: 2026/06/12 03:34:25 pbftInside_module.go:61: S0N0 : added the block 68... 
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 68
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:25 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 68 
+S0N0: 2026/06/12 03:34:25 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:25 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:25 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:25 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:25 messageHandle.go:272: S0N0: this round of pbft 68 is end 
+S0N0: 2026/06/12 03:34:25 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 69
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 69
+S0N0: 2026/06/12 03:34:25 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:26 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222666331...
+S0N0: 2026/06/12 03:34:26 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:26 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:26 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:26 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:26 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:26 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:26 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:26 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:26 pbftInside_module.go:59: S0N0 : adding the block 69...now height = 68 
+S0N0: 2026/06/12 03:34:26 pbftInside_module.go:61: S0N0 : added the block 69... 
+S0N0: 2026/06/12 03:34:26 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 69 
+S0N0: 2026/06/12 03:34:26 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:26 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:26 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 69
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:26 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:26 messageHandle.go:272: S0N0: this round of pbft 69 is end 
+S0N0: 2026/06/12 03:34:26 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 70
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 70
+S0N0: 2026/06/12 03:34:26 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:27 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222667332...
+S0N0: 2026/06/12 03:34:27 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:27 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:27 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:27 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:27 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:27 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:27 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:27 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:27 pbftInside_module.go:59: S0N0 : adding the block 70...now height = 69 
+S0N0: 2026/06/12 03:34:27 pbftInside_module.go:61: S0N0 : added the block 70... 
+S0N0: 2026/06/12 03:34:27 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 70 
+S0N0: 2026/06/12 03:34:27 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:27 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:27 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:27 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:27 messageHandle.go:272: S0N0: this round of pbft 70 is end 
+S0N0: 2026/06/12 03:34:27 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 70
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:27 aero_migration.go:17: S0N0 : applied 9 AERO migration prefix mappings
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 71
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 71
+S0N0: 2026/06/12 03:34:27 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:28 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222668332...
+S0N0: 2026/06/12 03:34:28 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:28 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:28 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:28 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:28 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:28 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:28 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:28 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:28 pbftInside_module.go:59: S0N0 : adding the block 71...now height = 70 
+S0N0: 2026/06/12 03:34:28 pbftInside_module.go:61: S0N0 : added the block 71... 
+S0N0: 2026/06/12 03:34:28 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 71 
+S0N0: 2026/06/12 03:34:28 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:28 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:28 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:28 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:28 messageHandle.go:272: S0N0: this round of pbft 71 is end 
+S0N0: 2026/06/12 03:34:28 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 71
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 72
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 72
+S0N0: 2026/06/12 03:34:28 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:29 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222669333...
+S0N0: 2026/06/12 03:34:29 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:29 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:29 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:29 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:29 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:29 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:29 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:29 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:29 pbftInside_module.go:59: S0N0 : adding the block 72...now height = 71 
+S0N0: 2026/06/12 03:34:29 pbftInside_module.go:61: S0N0 : added the block 72... 
+S0N0: 2026/06/12 03:34:29 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 72 
+S0N0: 2026/06/12 03:34:29 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:29 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:29 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 72
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:29 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:29 messageHandle.go:272: S0N0: this round of pbft 72 is end 
+S0N0: 2026/06/12 03:34:29 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 73
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 73
+S0N0: 2026/06/12 03:34:29 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:30 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222670333...
+S0N0: 2026/06/12 03:34:30 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:30 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:30 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:30 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:30 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:30 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:30 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:30 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:30 pbftInside_module.go:59: S0N0 : adding the block 73...now height = 72 
+S0N0: 2026/06/12 03:34:30 pbftInside_module.go:61: S0N0 : added the block 73... 
+S0N0: 2026/06/12 03:34:30 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 73 
+S0N0: 2026/06/12 03:34:30 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:30 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:30 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:30 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:30 messageHandle.go:272: S0N0: this round of pbft 73 is end 
+S0N0: 2026/06/12 03:34:30 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 73
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 74
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 74
+S0N0: 2026/06/12 03:34:30 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:31 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222671333...
+S0N0: 2026/06/12 03:34:31 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:31 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:31 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:31 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:31 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:31 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:31 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:31 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:31 pbftInside_module.go:59: S0N0 : adding the block 74...now height = 73 
+S0N0: 2026/06/12 03:34:31 pbftInside_module.go:61: S0N0 : added the block 74... 
+S0N0: 2026/06/12 03:34:31 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 74 
+S0N0: 2026/06/12 03:34:31 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:31 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:31 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:31 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:31 messageHandle.go:272: S0N0: this round of pbft 74 is end 
+S0N0: 2026/06/12 03:34:31 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:31 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 74
+S0N0: 2026/06/12 03:34:31 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:32 messageHandle.go:56: S0N0 get sequenceLock locked, now trying to propose at 1781222672334...
+S0N0: 2026/06/12 03:34:32 messageHandle.go:63: S0N0 put the request into the pool ...
+S0N0: 2026/06/12 03:34:32 pbftInside_module.go:42: S0N0 : the pre-prepare message is correct, putting it into the RequestPool. 
+S0N0: 2026/06/12 03:34:32 messageHandle.go:143: S0N0 : has broadcast the prepare message 
+S0N0: 2026/06/12 03:34:32 messageHandle.go:154: S0N0 : received the Prepare ...
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 3, the senderSeq is 75
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 2, the senderSeq is 75
+S0N0: 2026/06/12 03:34:32 messageHandle.go:190: S0N0 : is going to commit
+S0N0: 2026/06/12 03:34:32 messageHandle.go:205: S0N0 : commit is broadcast
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:32 messageHandle.go:235: S0N0 received the Commit from ...0
+S0N0: 2026/06/12 03:34:32 messageHandle.go:243: S0N0 : has received 2f + 1 commits ... 
+S0N0: 2026/06/12 03:34:32 pbftInside_module.go:59: S0N0 : adding the block 75...now height = 74 
+S0N0: 2026/06/12 03:34:32 pbftInside_module.go:61: S0N0 : added the block 75... 
+S0N0: 2026/06/12 03:34:32 pbftInside_module.go:66: S0N0 : main node is trying to send relay txs at height = 75 
+S0N0: 2026/06/12 03:34:32 toolFuncs.go:134: S0N0 : sended relay txs to 1
+S0N0: 2026/06/12 03:34:32 toolFuncs.go:134: S0N0 : sended relay txs to 2
+S0N0: 2026/06/12 03:34:32 toolFuncs.go:134: S0N0 : sended relay txs to 3
+S0N0: 2026/06/12 03:34:32 pbftInside_module.go:127: S0N0 : sended excuted txs
+S0N0: 2026/06/12 03:34:32 messageHandle.go:272: S0N0: this round of pbft 75 is end 
+S0N0: 2026/06/12 03:34:32 messageHandle.go:282: S0N0 get sequenceLock unlocked...
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:39: S0N0 : has received relay txs from shard 1, the senderSeq is 75
+S0N0: 2026/06/12 03:34:32 pbftOutside_module.go:44: S0N0 : has handled relay txs msg
+S0N0: 2026/06/12 03:34:32 pbft.go:252: handling stop message
+S0N0: 2026/06/12 03:34:32 pbft.go:257: handled stop message in TCPListen Routine
+S0N0: 2026/06/12 03:34:32 messageHandle.go:83: S0N0 get stopSignal in Propose Routine, now stop...

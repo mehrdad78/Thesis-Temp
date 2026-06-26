@@ -2,6 +2,7 @@ package message
 
 import (
 	"blockEmulator/core"
+	"blockEmulator/params"
 	"blockEmulator/shard"
 	"time"
 )
@@ -22,6 +23,7 @@ const (
 	CRelay          MessageType = "relay"
 	CRelayWithProof MessageType = "CRelay&Proof"
 	CInject         MessageType = "inject"
+	CAEROMigration  MessageType = "AEROMigration"
 
 	CBlockInfo MessageType = "BlockInfo"
 	CSeqIDinfo MessageType = "SequenceID"
@@ -84,6 +86,10 @@ type SendOldMessage struct {
 type InjectTxs struct {
 	Txs       []*core.Transaction
 	ToShardID uint64
+}
+
+type AEROMigrationUpdate struct {
+	Migrations []params.AEROMigration `json:"migrations"`
 }
 
 // data sent to the supervisor

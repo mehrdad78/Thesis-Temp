@@ -1,0 +1,8 @@
+=============== Jun 12, 2026 (+0330) ===============
+03:33:09.673236 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+03:33:09.708929 db@open opening
+03:33:09.710018 version@stat F·[] S·0B[] Sc·[]
+03:33:09.719982 db@janitor F·2 G·0
+03:33:09.719982 db@open done T·11.0528ms
+03:34:32.449260 db@close closing
+03:34:32.449767 db@close done T·506.5µs

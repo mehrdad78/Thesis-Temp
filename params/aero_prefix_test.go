@@ -33,6 +33,53 @@ func TestNormalizeAEROPrefixRejectsMalformedGroup(t *testing.T) {
 	}
 }
 
+func TestApplyAEROExperimentProfiles(t *testing.T) {
+	oldProfile := AEROExperimentProfile
+	oldMode := AEROModeEnabled
+	oldPending := AEROMaxPendingMigrations
+	oldGain := AEROMinMigrationGainFraction
+	oldFastDrain := AEROFastDrainEnabled
+	defer func() {
+		AEROExperimentProfile = oldProfile
+		AEROModeEnabled = oldMode
+		AEROMaxPendingMigrations = oldPending
+		AEROMinMigrationGainFraction = oldGain
+		AEROFastDrainEnabled = oldFastDrain
+	}()
+
+	if !applyAEROExperimentProfile("baseline") {
+		t.Fatal("baseline profile was rejected")
+	}
+	if AEROModeEnabled != 1 || AEROMaxPendingMigrations != 4 ||
+		AEROMinMigrationGainFraction != 0.0025 || AEROFastDrainEnabled != 0 {
+		t.Fatalf(
+			"unexpected baseline profile: mode=%d pending=%d gain=%v fast_drain=%d",
+			AEROModeEnabled,
+			AEROMaxPendingMigrations,
+			AEROMinMigrationGainFraction,
+			AEROFastDrainEnabled,
+		)
+	}
+
+	if !applyAEROExperimentProfile("plus") {
+		t.Fatal("plus profile was rejected")
+	}
+	if AEROModeEnabled != 1 || AEROMaxPendingMigrations != 2 ||
+		AEROMinMigrationGainFraction != 0.005 || AEROFastDrainEnabled != 1 {
+		t.Fatalf(
+			"unexpected plus profile: mode=%d pending=%d gain=%v fast_drain=%d",
+			AEROModeEnabled,
+			AEROMaxPendingMigrations,
+			AEROMinMigrationGainFraction,
+			AEROFastDrainEnabled,
+		)
+	}
+
+	if applyAEROExperimentProfile("unknown") {
+		t.Fatal("unknown profile was accepted")
+	}
+}
+
 func TestGroupMigrationRoutesOnlyMatchingHomeShard(t *testing.T) {
 	oldShardNum := ShardNum
 	oldMap := SnapshotAEROPrefixShardMap()

@@ -351,7 +351,7 @@ func (rthm *RelayCommitteeModule) txSendingAEROBatches(txlist []*core.Transactio
 		rthm.AeroCoordinator.SetAEROPhase("drain")
 
 		waitStart := time.Now()
-		emptyEpoch, drained := rthm.waitForAERODrain(batchIndex)
+		emptyEpoch, drained := rthm.waitForAERODrain(batchIndex, false)
 		waitSeconds := time.Since(waitStart).Seconds()
 		applied := rthm.applyPendingMigrationsAtBoundary(batchIndex, emptyEpoch, drained)
 		appendAEROBatchProgress(progressPath, batchIndex, start, end, end-start, applied, waitSeconds)
@@ -361,31 +361,65 @@ func (rthm *RelayCommitteeModule) txSendingAEROBatches(txlist []*core.Transactio
 
 	rthm.AeroCoordinator.SetAEROPhase("drain")
 	waitStart := time.Now()
-	emptyEpoch, drained := rthm.waitForAERODrain(batchIndex)
+	emptyEpoch, drained := rthm.waitForAERODrain(batchIndex, true)
 	waitSeconds := time.Since(waitStart).Seconds()
 	applied := rthm.applyPendingMigrationsAtBoundary(batchIndex, emptyEpoch, drained)
 	appendAEROBatchProgress(progressPath, batchIndex, len(txlist), len(txlist), 0, applied, waitSeconds)
 	rthm.AeroCoordinator.SetAEROPhase("idle")
 }
 
-func (rthm *RelayCommitteeModule) waitForAERODrain(batchIndex int) (int, bool) {
+func (rthm *RelayCommitteeModule) waitForAERODrain(batchIndex int, requireFullEpoch bool) (int, bool) {
 	timeout := time.Duration(params.Block_Interval*params.ShardNum*4) * time.Millisecond
 	if timeout < 30*time.Second {
 		timeout = 30 * time.Second
 	}
+	if requireFullEpoch || params.AEROFastDrainEnabled != 1 {
+		for {
+			emptyEpoch, ok := rthm.AeroCoordinator.WaitForEmptyEpoch(timeout)
+			if ok {
+				log.Printf("[AERO] Batch %d drained at full empty AERO epoch %d", batchIndex, emptyEpoch)
+				return emptyEpoch, true
+			}
+			pending := rthm.AeroCoordinator.TakePendingMigrations()
+			if len(pending) == 0 {
+				log.Printf("[AERO] Batch %d full-epoch drain timed out with no pending migrations; continuing", batchIndex)
+				return 0, false
+			}
+			rthm.AeroCoordinator.RestorePendingMigrations(pending)
+			log.Printf("[AERO] Batch %d full-epoch drain timed out with %d pending migrations; waiting for a safe boundary", batchIndex, len(pending))
+		}
+	}
+
+	const pollInterval = 250 * time.Millisecond
+	deadline := time.Now().Add(timeout)
+
 	for {
-		emptyEpoch, ok := rthm.AeroCoordinator.WaitForEmptyEpoch(timeout)
+		if rthm.Ss != nil && rthm.Ss.GapEnough() {
+			log.Printf("[AERO] Batch %d drained after the consecutive-empty-block threshold", batchIndex)
+			return 0, true
+		}
+
+		waitFor := pollInterval
+		if remaining := time.Until(deadline); remaining < waitFor {
+			waitFor = remaining
+		}
+		if waitFor <= 0 {
+			pending := rthm.AeroCoordinator.TakePendingMigrations()
+			if len(pending) == 0 {
+				log.Printf("[AERO] Batch %d drain wait timed out with no pending migrations; continuing", batchIndex)
+				return 0, false
+			}
+			rthm.AeroCoordinator.RestorePendingMigrations(pending)
+			log.Printf("[AERO] Batch %d drain wait timed out with %d pending migrations; waiting for a safe boundary", batchIndex, len(pending))
+			deadline = time.Now().Add(timeout)
+			continue
+		}
+
+		emptyEpoch, ok := rthm.AeroCoordinator.WaitForEmptyEpoch(waitFor)
 		if ok {
 			log.Printf("[AERO] Batch %d drained at empty AERO epoch %d", batchIndex, emptyEpoch)
 			return emptyEpoch, true
 		}
-		pending := rthm.AeroCoordinator.TakePendingMigrations()
-		if len(pending) == 0 {
-			log.Printf("[AERO] Batch %d drain wait timed out with no pending migrations; continuing", batchIndex)
-			return 0, false
-		}
-		rthm.AeroCoordinator.RestorePendingMigrations(pending)
-		log.Printf("[AERO] Batch %d drain wait timed out with %d pending migrations; waiting for a safe boundary", batchIndex, len(pending))
 	}
 }
 

@@ -22,6 +22,10 @@ func GenerateBatchByIpTable(nodenum, shardnum int) error {
 		commandFormat = "go run main.go"
 	}
 
+	if err := attachSupervisorStart(ipMap, fileNameFormat, commandFormat, nodenum, shardnum, os); err != nil {
+		return err
+	}
+
 	// generate file for each ip
 	for i := 0; i < shardnum; i++ {
 		// if this shard is not existed, return
@@ -44,19 +48,7 @@ func GenerateBatchByIpTable(nodenum, shardnum int) error {
 		}
 	}
 
-	// generate command for supervisor
-	if supervisorShard, shard_exist := ipMap[2147483647]; shard_exist {
-		if nodeIp, node_exist := supervisorShard[0]; node_exist {
-			ipAddr := strings.Split(nodeIp, ":")[0]
-			batFilePath := fmt.Sprintf(fileNameFormat, strings.ReplaceAll(ipAddr, ".", "_"))
-			supervisor_command := fmt.Sprintf(commandFormat+" -c -N %d -S %d & \n", nodenum, shardnum)
-			if err := attachLineToFile(batFilePath, supervisor_command); nil != err {
-				return err
-			}
-			return nil
-		}
-	}
-	return fmt.Errorf("the supervisor (shardID = 2147483647, nodeID = 0) is not existed in the IP Table file")
+	return nil
 }
 
 func GenerateExeBatchByIpTable(nodenum, shardnum int) error {
@@ -75,6 +67,10 @@ func GenerateExeBatchByIpTable(nodenum, shardnum int) error {
 		commandFormat = "./blockEmulator_" + os + "_Precompile"
 	}
 
+	if err := attachSupervisorStart(ipMap, fileNameFormat, commandFormat, nodenum, shardnum, os); err != nil {
+		return err
+	}
+
 	// generate file for each ip
 	for i := 0; i < shardnum; i++ {
 		// if this shard is not existed, return
@@ -97,7 +93,10 @@ func GenerateExeBatchByIpTable(nodenum, shardnum int) error {
 		}
 	}
 
-	// generate command for supervisor
+	return nil
+}
+
+func attachSupervisorStart(ipMap map[uint64]map[uint64]string, fileNameFormat, commandFormat string, nodenum, shardnum int, osName string) error {
 	if supervisorShard, shard_exist := ipMap[2147483647]; shard_exist {
 		if nodeIp, node_exist := supervisorShard[0]; node_exist {
 			ipAddr := strings.Split(nodeIp, ":")[0]
@@ -106,7 +105,10 @@ func GenerateExeBatchByIpTable(nodenum, shardnum int) error {
 			if err := attachLineToFile(batFilePath, supervisor_command); nil != err {
 				return err
 			}
-			return nil
+			if osName == "windows" {
+				return attachLineToFile(batFilePath, "timeout /t 3 /nobreak > nul")
+			}
+			return attachLineToFile(batFilePath, "sleep 3")
 		}
 	}
 	return fmt.Errorf("the supervisor (shardID = 2147483647, nodeID = 0) is not existed in the IP Table file")
